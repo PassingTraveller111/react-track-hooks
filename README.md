@@ -5,11 +5,13 @@
 
 一个轻量、易用的 React 埋点 Hooks 库，支持点击埋点、曝光埋点、页面停留时长埋点、组件首次渲染埋点、自定义埋点，内置**智能批量上报**和**增强型失败重试**机制，适配 React/Next.js 项目。
 
+[安装工作区版本](#安装) · [React 快速开始](#react-项目) · [Next.js 快速开始](#nextjs-app-router) · [官方示例](examples/README.md) · [旧版兼容说明](#兼容说明)
+
 ## 项目架构
 
-当前版本的接入方式见[快速开始](#快速开始)，源码入口和调用链见[源码导读](src/README.md)。
+[快速开始](#快速开始)使用尚未发布的工作区版本。使用 npm 版 1.0.8 的项目请看[兼容说明](#兼容说明)。源码入口和调用链见[源码导读](src/README.md)。
 
-[下一版分层架构设计](docs/architecture.md)将职责分为三层。**工作区版本尚未发布。** 独立 Core、Browser、React Provider、两种曝光签名和可选 HTML 入口均已实现。详见[前两期回放](docs/acceptance.md)、[第 3 期 React 验收与对比](docs/react-migration.md)和[第 4 期声明式验收](docs/declarative.md)。
+[分层架构设计](docs/architecture.md)将职责分为三层。独立 Core、Browser、React Provider、两种曝光签名和可选 HTML 入口均已实现。详见[前两期回放](docs/acceptance.md)、[第 3 期 React 验收与对比](docs/react-migration.md)和[第 4 期声明式验收](docs/declarative.md)。
 
 | 层级 | 职责 | 以卡片曝光为例 |
 | --- | --- | --- |
@@ -30,7 +32,7 @@
 ## 特性
 - 🚀 开箱即用：提供常用埋点场景的 Hooks，无需重复封装
 - 📦 智能批量上报：支持埋点批量入队、定时/定量触发上报，减少网络请求
-- 🔄 失败重试：通过 localStorage 缓存和指数退避，降低临时网络故障造成的丢失风险
+- 🔄 失败重试支持指数退避，可通过 `namespace` 启用 `localStorage` 持久化
 - 🎯 曝光观察：支持设置观察阈值和单次触发选项
 - ⏱ 页面停留时长：结合用户操作、无操作超时和页面显隐，统计活跃片段
 - ⚡ 轻量无依赖：体积小，不引入额外冗余依赖
@@ -38,281 +40,164 @@
 - 🌐 框架适配：支持 React 16.8+、Next.js（App Router/Pages Router）
 
 ## 安装
-```bash
-# npm
-npm install react-track-hooks --save
 
-# yarn
-yarn add react-track-hooks
+**新版 Provider 和 `react-track-hooks/browser` 尚未发布到 npm。** 只想体验埋点效果，可以直接运行[官方示例](examples/README.md)。要在自己的项目里使用下方代码，先在本仓库根目录构建 SDK。
 
-# pnpm
-pnpm add react-track-hooks
+```sh
+npm ci
+npm run build
 ```
+
+然后在业务项目根目录安装本地构建。下面假设两个项目在同一目录下，请按实际位置调整路径。
+
+```sh
+npm install --install-links ../react-track-hooks
+```
+
+这会安装本地包的快照。修改 SDK 后需要重新构建并更新快照。已使用 npm 版 1.0.8 的项目见[兼容说明](#兼容说明)。
 
 ## 快速开始
 
-### 1. 全局配置（项目入口）
-在 React/Next.js 项目的入口文件（如 `App.tsx`/`layout.tsx`）中配置全局参数：
+按项目选择 [React](#react-项目) 或 [Next.js App Router](#nextjs-app-router) 入口，再添加同一个[行程组件](#共用业务组件)。入口负责创建实例，`TrackerProvider` 把它传给子组件，业务组件通过 Hooks 记录事件。
 
-#### React 项目
+下面的 `/api/track` 是示例地址，请替换为能接收 JSON POST 的接口。只设置 `trackUrl` 时逐条发送。仓库里的 React 和 Next.js 演示通过自定义 `transport` 在页面内展示事件，不会请求该接口。
+
+### React 项目
+
+在浏览器入口创建一次实例，避免组件重新渲染时重复注册监听。下面使用 React 18+ 的 `createRoot`，`TripDetails` 见[共用业务组件](#共用业务组件)。
 
 ```tsx
-import { useEffect } from "react";
-import { setTrackGlobalConfig, useTrackRetryListener, InitBatchTracker, DestroyBatchTracker } from 'react-track-hooks';
+// src/main.tsx
+import { createRoot } from 'react-dom/client'
+import { TrackerProvider } from 'react-track-hooks'
+import { createBrowserTracker } from 'react-track-hooks/browser'
+import { TripDetails } from './TripDetails'
 
-const trackConfig = {
-   trackUrl: '/api/track',
-   batchTrackUrl: '/api/track/batch',
-   enable: true,
-   enableBatch: true,
-   retryConfig: {
-      maxRetryTimes: 3,
-      initialDelay: 1000,
-      delayMultiplier: 2
-   },
-   batchConfig: {
-      batchSize: 10,
-      batchInterval: 5000,
-   },
-   exposureConfig: {
-      exposureOnce: true,
-      exposureThreshold: 0.5,
-   },
-   pageStayConfig: {
-      timeout: 30 * 1000, // 用户不活跃时间
-      minDuration: 2 * 1000, // 最短有效时间
-      maxDuration: 2 * 60 * 1000, // 最长活跃时间
-      checkInterval: 1000, // 检查用户是否活跃计时器
-   }
-};
+const tracker = createBrowserTracker({ trackUrl: '/api/track' })
+const root = createRoot(document.getElementById('root')!)
 
-function App() {
-   // 启用失败埋点自动重试监听（全局只执行一次）
-   useTrackRetryListener();
-
-   useEffect(() => {
-      // 全局埋点配置（只执行一次）
-      setTrackGlobalConfig(trackConfig);
-      // 启用批量上报定时器以及页面卸载/关闭监听
-      InitBatchTracker(trackConfig);
-      return () => {
-         DestroyBatchTracker()
-      }
-   }, []);
-   return <>{/* 你的应用内容 */}</>;
-}
+root.render(
+  <TrackerProvider tracker={tracker}>
+    <TripDetails tripId="42" />
+  </TrackerProvider>,
+)
 ```
 
-#### Next.js App Router
-```tsx
-// app/components/TrackProvider.tsx (客户端组件)
-'use client';
-import { useEffect } from "react";
-import { setTrackGlobalConfig, useTrackRetryListener, InitBatchTracker, DestroyBatchTracker } from 'react-track-hooks';
+如果应用会主动卸载，先执行 `root.unmount()` 让组件解除订阅，再依次执行 `await tracker.flush()` 和 `await tracker.destroy()`。Provider 卸载时不会销毁传入的实例。完整示例见 [React 入口](examples/react/main.tsx)和[实例管理](examples/react/session.ts)。
 
-const trackConfig = {
-   trackUrl: '/api/track',
-   batchTrackUrl: '/api/track/batch',
-   enable: true,
-   enableBatch: true,
-   retryConfig: {
-      maxRetryTimes: 3,
-      initialDelay: 1000,
-      delayMultiplier: 2
-   },
-   batchConfig: {
-      batchSize: 10,
-      batchInterval: 5000,
-   },
-   exposureConfig: {
-      exposureOnce: true,
-      exposureThreshold: 0.5,
-   },
-   pageStayConfig: {
-      timeout: 30 * 1000, // 用户不活跃时间
-      minDuration: 2 * 1000, // 最短有效时间
-      maxDuration: 2 * 60 * 1000, // 最长活跃时间
-      checkInterval: 1000, // 检查用户是否活跃计时器
-   }
-};
+### Next.js App Router
 
-export const TrackProvider = () => {
-   // 启用失败埋点自动重试监听（全局只执行一次）
-   useTrackRetryListener();
-
-   useEffect(() => {
-      // 全局埋点配置（只执行一次）
-      setTrackGlobalConfig(trackConfig);
-      // 启用批量上报定时器以及页面卸载/关闭监听
-      InitBatchTracker(trackConfig);
-      return () => {
-         DestroyBatchTracker()
-      }
-   }, []);
-    return null;
-};
-
-// app/layout.tsx (根布局)
-import type { ReactNode } from 'react';
-import { TrackProvider } from './components/TrackProvider';
-
-export default function RootLayout({ children }: { children: ReactNode }) {
-    return (
-        <html>
-        <body>
-        <TrackProvider />
-        {children}
-        </body>
-        </html>
-    );
-}
-```
-
-#### 简化初始化
-
-在客户端入口选择一种初始化方式即可。建议将固定配置放在组件外，减少重复合并。传入新对象时会更新配置，批量开关不变就会保留原有监听。
+保留服务端页面，在需要采集的区域引入客户端组件。将 `createBrowserTracker` 放在 `useEffect` 中，确保只在浏览器挂载后创建实例。`TripDetails` 见[共用业务组件](#共用业务组件)。
 
 ```tsx
+// app/TrackedTrip.tsx
 'use client'
-import { useTrackInit } from 'react-track-hooks'
 
-const trackConfig = {
-  trackUrl: '/api/track',
-  batchTrackUrl: '/api/track/batch',
-  enableBatch: true,
-  retryConfig: { maxRetryTimes: 3, initialDelay: 1000, delayMultiplier: 2 },
-  batchConfig: { batchSize: 10, batchInterval: 5000 },
-  pageStayConfig: { timeout: 30_000, minDuration: 2_000 },
-}
+import { useEffect, useState } from 'react'
+import { TrackerProvider } from 'react-track-hooks'
+import { createBrowserTracker, type BrowserTracker } from 'react-track-hooks/browser'
+import { TripDetails } from './TripDetails'
 
-export function TrackProvider() {
-  useTrackInit(trackConfig)
-  return null
+export function TrackedTrip({ tripId }: { tripId: string }) {
+  const [tracker, setTracker] = useState<BrowserTracker>()
+
+  useEffect(() => {
+    const instance = createBrowserTracker({ trackUrl: '/api/track' })
+    setTracker(instance)
+    return () => {
+      void instance.flush().finally(() => instance.destroy())
+    }
+  }, [])
+
+  if (!tracker) return <p role="status">正在加载行程…</p>
+
+  return (
+    <TrackerProvider tracker={tracker}>
+      <TripDetails tripId={tripId} />
+    </TrackerProvider>
+  )
 }
 ```
 
-### 2. 业务组件中使用埋点 Hooks
-
-#### 点击埋点
 ```tsx
-import { useTrackClick } from 'react-track-hooks';
+// app/page.tsx
+import { TrackedTrip } from './TrackedTrip'
 
-function ButtonComponent() {
-    // 初始化点击埋点
-    const handleClick = useTrackClick(
-        'button_click', // 埋点事件名
-        { button_type: 'primary', page: 'home' }, // 基础参数
-        { 
-            enable: true,
-            enableBatch: false // 单个埋点关闭批量上报（覆盖全局配置）
-        }
-    );
-
-    return (
-        // 点击时可追加动态参数
-        <button onClick={(e) => handleClick(e, { click_pos: 'top' })}>
-            测试点击埋点
-        </button>
-    );
+export default function Page() {
+  return (
+    <main>
+      <h1>推荐行程</h1>
+      <TrackedTrip tripId="42" />
+    </main>
+  )
 }
 ```
 
-#### 曝光埋点
+服务端输出标题和占位内容，实例就绪后再挂载行程组件。需要直接出现在首屏 HTML 中的内容放在这个边界之外。可对照官方示例的[服务端页面](examples/next/app/page.tsx)和[客户端组件](examples/next/app/ClientDemo.tsx)。
+
+### 共用业务组件
+
+React 项目将以下文件放在 `src/TripDetails.tsx`，Next.js 项目放在 `app/TripDetails.tsx`。这里每页只有一条行程。改成列表时，把首次渲染和停留两个 Hook 放在页面组件中，每张卡片只绑定曝光和点击。
+
 ```tsx
-import { useTrackExposure } from 'react-track-hooks';
+// TripDetails.tsx
+'use client'
 
-function CardComponent() {
-    // 初始化曝光埋点（返回 ref 绑定到目标元素）
-    const exposureRef = useTrackExposure<HTMLDivElement>(
-        'card_exposure', // 埋点事件名
-        { card_id: '123456', card_type: 'product' }, // 基础参数
-        {
-            exposureThreshold: 0.5, // 至少一半面积可见
-            exposureDuration: 1000, // 工作区新增，前台连续可见 1 秒
-            exposureKey: 'product/123456', // 工作区新增，复用节点时随商品切换
-            exposureOnce: true, // 仅触发一次曝光
-        }
-    );
+import { useState } from 'react'
+import {
+  useTrackClick,
+  useTrackExposure,
+  useTrackFirstRender,
+  useTrackPageStay,
+} from 'react-track-hooks'
 
-    return (
-        <div ref={exposureRef} style={{ width: '300px', height: '200px' }}>
-            这是一个曝光埋点卡片
-        </div>
-    );
+export function TripDetails({ tripId }: { tripId: string }) {
+  const [saved, setSaved] = useState(false)
+  useTrackFirstRender('page_view', { tripId })
+  useTrackPageStay('page_stay', { tripId })
+
+  const ref = useTrackExposure<HTMLElement>({
+    eventName: 'trip_exposure',
+    params: { tripId },
+    threshold: 0.5,
+    duration: 1000,
+    scope: 'page',
+    exposureKey: tripId,
+  })
+  const favorite = useTrackClick('favorite_click', { tripId })
+
+  return (
+    <article ref={ref}>
+      <h2>行程 {tripId}</h2>
+      <button aria-pressed={saved} onClick={event => {
+        favorite(event, { saved: !saved })
+        setSaved(!saved)
+      }}>
+        {saved ? '取消收藏' : '收藏行程'}
+      </button>
+    </article>
+  )
 }
 ```
 
-#### 页面停留时长埋点
-```tsx
-import { useTrackPageStay } from 'react-track-hooks';
+### 验证事件
 
-function HomePage() {
-    // 初始化页面停留埋点（组件挂载时自动监听）
-    useTrackPageStay(
-        'page_stay', // 埋点事件名
-        { page_path: '/home', platform: 'web' }, // 基础参数
-    );
+在浏览器的网络面板查看发往 `trackUrl` 的请求。下面列出快速开始代码的预期结果。运行官方示例时请看页面内的事件列表，其中 React 演示包含全部四类事件，Next.js 演示仅展示首次渲染、曝光和点击。
 
-    return <div>首页内容</div>;
-}
-```
+| 操作 | 预期事件 |
+| --- | --- |
+| 打开页面 | 行程组件首次挂载时记录一次 `page_view` |
+| 保持卡片在前台至少 50% 可见，连续满 1 秒 | 记录 `trip_exposure`，同一次页面访问内同一行程只记一次 |
+| 点击收藏，再取消收藏 | 两次 `favorite_click` 的 `saved` 分别为 `true` 和 `false` |
+| 页面打开超过 2 秒后再操作，随后切到后台 | `page_stay` 的 `stayTime` 记录从片段开始到末次操作的毫秒数 |
 
-#### 组件首次渲染埋点
-```tsx
-import { useTrackFirstRender } from 'react-track-hooks';
-
-const MyComponent = () => {
-   // 组件首次渲染时触发埋点
-   useTrackFirstRender(
-           'my_component_first_render', // 事件名
-           { componentName: 'MyComponent' }, // 自定义参数
-           { enableBatch: false } // 配置（比如关闭批量，立即上报）
-   );
-
-   return <div>我的组件</div>;
-};
-```
-
-#### 自定义埋点
-```tsx
-import { useTrackCustom } from 'react-track-hooks';
-
-function FormComponent() {
-    // 初始化自定义埋点
-    const triggerCustomTrack = useTrackCustom(
-        'form_submit', // 埋点事件名
-        { form_id: 'login_form' }, // 基础参数
-    );
-
-    const handleSubmit = () => {
-        // 手动触发自定义埋点，可追加动态参数
-        triggerCustomTrack({ submit_time: Date.now(), status: 'success' });
-    };
-
-    return <button onClick={handleSubmit}>提交表单</button>;
-}
-```
-
-### 3. 手动重试失败埋点
-```tsx
-import { retryFailedTracks } from 'react-track-hooks';
-
-function RetryButton() {
-    const handleRetry = async () => {
-        // 手动触发失败埋点重试（force: true 强制立即重试，忽略指数退避时间）
-        await retryFailedTracks(true);
-        alert('失败埋点重试流程已执行！');
-    };
-
-    return <button onClick={handleRetry}>重试失败埋点</button>;
-}
-```
+**跨路由复用实例时**，应用需要在进入新页面、绑定新组件前调用 `tracker.beginPage(newPageViewId)`。每次访问使用新的非空 ID，包括再次打开同一个 URL。需要重新记录首次渲染事件时，用访问 ID 作为页面组件的 `key` 让它重新挂载。参见 [React 示例中的切页处理](examples/react/session.ts)。
 
 ## API 文档
 
 ### 独立 Core（工作区版本）
 
-`react-track-hooks/core` 可以在没有 React 和 DOM 的环境里运行。调用方提供传输，按需注入时钟、页面上下文、ID 生成函数和失败存储。旧 Hooks 仍使用浏览器默认实例。
+`react-track-hooks/core` 可以在没有 React 和 DOM 的环境里运行。调用方提供传输，按需注入时钟、页面上下文、ID 生成函数和失败存储。
 
 ```ts
 import { createTracker } from 'react-track-hooks/core'
@@ -384,8 +269,8 @@ const root = createRoot(document.getElementById('root')!)
 root.render(<TrackerProvider tracker={tracker}><Page /></TrackerProvider>)
 ```
 
-- `useTracker()` 和对象式 `useTrackExposure(options)` 要求上层提供 `TrackerProvider`。遗漏时会明确报错。旧签名可以继续在 Provider 外使用默认实例，全局配置和手动补报只影响默认实例。
-- 对象式曝光返回回调 ref，直接传给元素。更新 `params` 不重置计时，替换节点、业务键或观察规则会重新绑定。旧签名仍返回能读取 `ref.current` 的对象。
+- `useTracker()` 和对象式 `useTrackExposure(options)` 要求上层提供 `TrackerProvider`。遗漏时会明确报错。
+- 对象式曝光返回回调 ref，直接传给元素。更新 `params` 不重置计时，替换节点、业务键或观察规则会重新绑定。
 - 业务成功需要按业务请求 ID 去重，完整例子见[试点回调](pilot/Pilot.tsx)。切换页面时先调用 `tracker.beginPage(newPageViewId)` 再渲染新页面。若页面不卸载，需让绑定组件随访问变化重新渲染。
 - 主动结束时依次执行 `root.unmount()`、`await tracker.flush()` 和 `await tracker.destroy()`。Provider 卸载不会销毁外部实例。
 - 在仓库根目录运行 `npm run pilot`，选择“React 迁移与回退”。四个事件开关可独立切换，也可一键切回本地固定的 1.0.8。当前卡片保持原归属，下一张新卡使用选择的曝光路径。
@@ -466,7 +351,251 @@ const dispose = enableDeclarativeTracking(tracker, {
 - 可用 `allowedEvents` 限制事件名，用 `onWarning` 接收校验提示。上报地址与总开关由应用控制。一个业务动作只交给一个入口采集，开通成功由业务回调确认。
 - `dispose()` 释放此范围的监听与计时，可重复调用。切换页面时依次释放旧绑定、调用 `tracker.beginPage(newPageViewId)`、挂载新内容并重新启用。详见[属性与生命周期](docs/architecture.md#声明式埋点)。
 
+### Hooks
+
+#### useTracker()
+
+返回最近的 `TrackerProvider` 注入的实例。可在事件回调中调用 `tracker.track(name, params)` 记录业务事件，调用 `tracker.flush()` 发送待发队列，或调用 `tracker.retry(true)` 跳过退避等待、立即尝试补报失败记录。
+
+#### `useTrackExposure<T extends HTMLElement>(options)`
+
+在 Provider 内调用，返回可直接传给元素的回调 ref。完整参数见 [ExposureOptions](src/browser/types.ts)，示例见[共用业务组件](#共用业务组件)。
+
+| 参数 | 说明 |
+| --- | --- |
+| `eventName`、`params` | 必填事件名和可选业务参数。参数也可以是返回对象的函数 |
+| `threshold`、`duration` | 可见比例下限和连续可见毫秒数，默认分别为 0.5 和 0 |
+| `scope` | 默认 `element` 为本次绑定去重。`none` 每段连续可见报一次，`page` 和 `session` 分别按页面访问和会话去重 |
+| `exposureKey` | `page` 和 `session` 必填。使用稳定的非空业务键，例如行程 ID |
+| `root`、`rootMargin` | 指定观察容器和边距，默认使用视口和零边距 |
+| `delivery` | 覆盖本条事件的投递方式，例如 `{ batch: false }` |
+
+#### useTrackClick(eventName, baseParams?, config?)
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| eventName | string | 是 | 埋点事件名 |
+| baseParams | `Record<string, any>` | 否 | 基础业务参数 |
+| config | TrackConfig | 否 | 可设置该事件的开关、单发地址和批量开关 |
+| 返回值 | (e?, extraParams?) => void | - | 点击事件处理函数，可追加动态参数 |
+
+#### useTrackPageStay(eventName, baseParams?, config?)
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| eventName | string | 是 | 埋点事件名 |
+| baseParams | `Record<string, any>` | 否 | 基础业务参数 |
+| config | TrackConfig | 否 | 可设置该事件的开关、单发地址和批量开关 |
+
+页面可见时开始记录活跃片段。可以在第三个参数里传入 `{ pageStayConfig: { timeout: 30_000, minDuration: 2_000 } }`。无操作超时、切到后台或组件卸载时结算，事件中的 `stayTime` 以毫秒为单位。详见[页面停留时长逻辑](#页面停留时长逻辑)。
+
+#### useTrackFirstRender(eventName, baseParams?, config?)
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| eventName | string | 是 | 埋点事件名 |
+| baseParams | `Record<string, any>` | 否 | 基础业务参数（如组件名称、页面标识等固定参数） |
+| config | TrackConfig | 否 | 可设置该事件的开关、单发地址和批量开关 |
+| 返回值 | void | - | 无返回值，Hook 内部自动触发埋点，无需手动调用 |
+
+#### useTrackCustom(eventName, baseParams?, config?)
+
+例如，在组件中调用 `const confirm = useTrackCustom('booking_confirm', { tripId })`，等预订接口确认成功后再执行 `confirm({ requestId })`。完整示例见 [React 行程组件](examples/react/App.tsx)。
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| eventName | string | 是 | 埋点事件名 |
+| baseParams | `Record<string, any>` | 否 | 基础业务参数 |
+| config | TrackConfig | 否 | 可设置该事件的开关、单发地址和批量开关 |
+| 返回值 | (extraParams?) => void | - | 手动触发埋点的函数 |
+
+## 核心能力说明
+
+以下行为适用于快速开始中创建的 `BrowserTracker`。全局默认实例的配置见[兼容说明](#兼容说明)。
+
+### 批量上报机制
+
+- 在 `createBrowserTracker` 中同时配置 `trackUrl` 和 `batchTrackUrl`，默认启用批量。按目标地址分别排队，达到 `batchSize`（默认 10 条）或最后一次入队后经过 `batchInterval`（默认 5000 ms）时尝试发送。
+- 在 `batchConfig` 中可用 `maxWait` 限制首条事件的等待时间，用 `maxBytes` 限制单个批次的字节数。批量请求体为 `{ tracks: [...] }`。
+- 点击、停留等 Hook 可在第三个参数中传 `{ enableBatch: false }` 单发。对象式曝光使用 `delivery: { batch: false }`。
+
+### 页面隐藏时的发送策略
+
+页面进入 `hidden` 或触发 `pagehide` 时，浏览器实例先结算停留，再尝试发送待发队列。默认 HTTP 请求带有 [`keepalive: true`](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit#keepalive)。请求体大小、网络状态和页面销毁时机都会影响结果。页面关闭前未发送的内存队列和未完成的失败回调都可能导致事件丢失。
+
+### 增强型失败重试机制
+
+- 默认在实例内存中保留最多 100 条失败记录。要在刷新后继续补报，请为实例指定稳定且独占的 `namespace`，让 SDK 使用 `localStorage`。存储不可写时退回内存。
+- 每次重试的最短等待时间为 `initialDelay × delayMultiplier ^ 当前重试次数`。默认最多重试 3 次，分别至少等待 1、2、4 秒。到期记录在下一轮检查时补报。
+- 实例在前台创建、恢复前台、前台恢复联网时检查补报，处于前台时还会每 30 秒检查一次。可通过 `tracker.retry()` 手动检查，或用 `tracker.retry(true)` 跳过等待。
+- 同一实例只运行一轮补报。单发事件逐条发往原地址，批量事件按原目标和批次限制分组。确认成功后移除对应记录，失败则更新重试时间和次数，达到上限后停止补报。
+
+### 页面停留时长逻辑
+
+页面可见时开始计时。鼠标按下或移动、按键、滚动与触摸开始都会更新最后活跃时间。页面隐藏、无操作超时或组件卸载时结算一次，恢复前台或重新操作时开始新片段。
+
+`stayTime` 等于最后活跃时间减去片段开始时间。默认过滤短于 2 秒的片段，超过 1 小时按 1 小时计算。可在 `useTrackPageStay` 第三个参数的 `pageStayConfig` 中调整 `minDuration`、`maxDuration` 和无操作超时 `timeout`。
+
+## 适配说明
+- React 版本：支持 React 16.8+（Hooks 最低兼容版本）
+- Next.js 版本：支持 Next.js 13+（App Router/Pages Router）
+- 曝光采集依赖 `IntersectionObserver`，发送依赖 `fetch`。
+
+## 常见问题
+
+### 找不到 TrackerProvider 或 react-track-hooks/browser？
+
+检查是否按[安装步骤](#安装)使用了本地构建。npm 版 1.0.8 缺少这些导出。确认安装包中存在 `dist/index.d.ts` 和 `dist/browser.d.ts`，修改源码后重新构建并更新业务项目里的包。
+
+### Next.js 提示 createBrowserTracker requires a browser？
+
+将创建实例的调用放入客户端组件的 `useEffect`。即使有 `'use client'`，模块顶层和组件渲染阶段仍可能在服务端运行。参考 [Next.js 快速开始](#nextjs-app-router)。
+
+### 曝光埋点不触发？
+
+检查组件上方是否有 Provider，实例是否启用，回调 ref 是否绑定到了有面积的 DOM 节点。页面要处于前台，实际可见比例和连续时长都要达标。使用 `page` 或 `session` 时，确认该事件名和 `exposureKey` 在当前范围内还没有上报过。
+
+### 为什么事件没有批量发送？
+
+快速开始只设置了单发地址。需要批量时请配置 `batchTrackUrl`，检查实例和事件的批量开关，并等待条数或时间达到[发送条件](#批量上报机制)。可以调用 `tracker.flush()` 立即尝试发送待发队列。
+
+### 埋点上报失败后为何没有立即重试？
+
+浏览器实例自动检查到期记录。请核对前台状态、退避时间、重试次数和实例是否仍然启用。跨刷新补报还要检查 `namespace` 和本地存储。详见[失败重试机制](#增强型失败重试机制)。
+
+### 批量请求如何判断成功？
+
+默认 HTTP 传输将 2xx 响应视为整批成功，非 2xx 响应或网络异常进入重试流程。接收端按事件返回结果时，可使用[自定义传输和逐条回执](#独立-core工作区版本)。
+
+### 页面停留时长为什么比打开页面的时间短？
+
+SDK 按[有效活跃片段](#页面停留时长逻辑)统计，最后一次操作后的空闲时间不计入时长。默认连续 30 分钟无操作会结算。切到后台时也会结算，关闭或刷新页面时的投递限制见[页面隐藏时的发送策略](#页面隐藏时的发送策略)。
+
+## 兼容说明
+
+npm 版 1.0.8 使用全局配置。工作区版本保留了这条路径，已有项目可以分批迁移。两个入口各自管理配置、队列和补报，同一项操作只绑定一次。迁移前请查看[升级与回退指南](docs/upgrade.md)。
+
+| 用途 | 全局默认实例 | 新版 Provider 实例 |
+| --- | --- | --- |
+| 初始化 | `useTrackInit(config)` 或手动配置 | `createBrowserTracker(config)` + `TrackerProvider` |
+| 曝光 | `useTrackExposure(name, params, config)` 返回对象 ref | `useTrackExposure(options)` 返回回调 ref |
+| 手动补报 | `retryFailedTracks(true)` | 在子组件调用 `useTracker()`，再执行 `tracker.retry(true)` |
+| 释放资源 | 初始化组件卸载时清理监听 | 创建者负责刷新队列和销毁实例 |
+
+### 安装旧版
+
+选择项目使用的包管理器执行其中一条命令。
+
+```sh
+npm install react-track-hooks@1.0.8
+yarn add react-track-hooks@1.0.8
+pnpm add react-track-hooks@1.0.8
+```
+
+### 全局初始化
+
+React 在应用入口挂载一次 `<LegacyInit />`。Next.js App Router 将它放在独立的客户端文件中，在 `app/layout.tsx` 的 `<body>` 内、`{children}` 之前渲染。配置对象保持稳定。
+
+```tsx
+// LegacyInit.tsx
+'use client'
+
+import { useTrackInit } from 'react-track-hooks'
+
+const config = {
+  trackUrl: '/api/track',
+  batchTrackUrl: '/api/track/batch',
+  enableBatch: true,
+  batchConfig: { batchSize: 10, batchInterval: 5000 },
+  exposureConfig: { exposureOnce: true, exposureThreshold: 0.5 },
+  pageStayConfig: { timeout: 30_000, minDuration: 2_000 },
+}
+
+export function LegacyInit() {
+  useTrackInit(config)
+  return null
+}
+```
+
+`useTrackInit` 负责设置全局配置、按批量开关管理调度器并注册重试监听。已有项目若需要手动管理这些步骤，可以用下面的组件替换 `LegacyInit`，两者任选其一。
+
+```tsx
+// ManualInit.tsx
+'use client'
+
+import { useEffect } from 'react'
+import {
+  DestroyBatchTracker,
+  InitBatchTracker,
+  setTrackGlobalConfig,
+  useTrackRetryListener,
+} from 'react-track-hooks'
+
+const config = {
+  trackUrl: '/api/track',
+  batchTrackUrl: '/api/track/batch',
+  enableBatch: true,
+}
+
+export function ManualInit() {
+  useTrackRetryListener()
+  useEffect(() => {
+    setTrackGlobalConfig(config)
+    InitBatchTracker(config)
+    return () => { DestroyBatchTracker() }
+  }, [])
+  return null
+}
+```
+
+在工作区版本中，Provider 外的旧签名使用默认实例。Provider 内的点击、曝光、停留、首次渲染和自定义 Hook 都使用最近的实例。全局配置和 `retryFailedTracks` 始终只操作默认实例。
+
+### 字符串式曝光
+
+```tsx
+// LegacyCard.tsx
+'use client'
+
+import { useTrackExposure } from 'react-track-hooks'
+
+export function LegacyCard({ tripId }: { tripId: string }) {
+  const ref = useTrackExposure<HTMLDivElement>(
+    'trip_exposure',
+    { tripId },
+    { exposureThreshold: 0.5, exposureOnce: true },
+  )
+  return <div ref={ref}>行程 {tripId}</div>
+}
+```
+
+#### `useTrackExposure<T extends HTMLElement>(eventName, baseParams?, config?)`
+返回绑定到目标元素的对象 ref，可读取 `ref.current`。工作区版本修正了 1.0.8 在低比例时提前上报的问题。元素须有面积、处于前台且实际可见比例达到阈值。工作区版本还为旧签名增加了 `exposureDuration`（默认 0 ms）和 `exposureKey`。业务键变化会清空旧计时和首次上报标记，单纯更新业务参数不会重置计时。
+
+`exposureOnce` 默认为 `true`，去重限于本次 Hook 绑定。设为 `false` 且等待为 0 时沿用旧版的重复回调行为，等待大于 0 时每段连续可见最多报一次。跨组件重挂去重可在 Provider 内使用对象式曝光并设置 `scope: 'page'` 和稳定的 `exposureKey`。
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| eventName | string | 是 | 埋点事件名 |
+| baseParams | `Record<string, any>` | 否 | 基础业务参数，会和曝光自动采集参数合并上报 |
+| config | TrackConfig | 否 | 曝光选项和上报开关 |
+| 泛型 T | T extends HTMLElement | 否 | 可选，指定 ref 绑定的 DOM 元素类型（默认 `HTMLElement`） |
+| 返回值 | `React.RefObject<T>` | - | 需绑定到目标元素的 ref，类型与泛型 T 一致 |
+
+### 默认实例的监听与补报
+
+工作区版本的默认实例在页面隐藏时会尝试单发最后一段有效停留。批量队列的显隐监听由 `InitBatchTracker` 注册，卸载时通过 `DestroyBatchTracker` 移除。
+
+`useTrackRetryListener` 在挂载 3 秒后、恢复前台或前台恢复联网时检查补报，每 30 秒还会预约一次空闲检查。不支持 `requestIdleCallback` 时使用定时器。多个订阅共用监听，最后一个订阅卸载时释放资源。
+
+#### `retryFailedTracks(force?: boolean): Promise<void>`
+从 `react-track-hooks` 导入 `retryFailedTracks`。默认实例通常由 `useTrackRetryListener` 自动检查到期记录。需要立即补报时，可在按钮回调中执行 `await retryFailedTracks(true)`。
+
+| 参数 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| force | boolean | false | 是否强制立即重试（忽略指数退避时间） |
+| 返回值 | `Promise<void>` | - | 重试流程完成的 Promise |
+
 ### 全局配置
+
+以下为工作区版本兼容入口的配置和默认值。新版实例可用的选项见 [BrowserTrackerConfig](src/browser/types.ts) 和 [TrackerConfig](src/core/types.ts)。
+
 #### setTrackGlobalConfig(config: TrackGlobalConfigInput)
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 |------|------|------|--------|------|
@@ -508,90 +637,7 @@ const dispose = enableDeclarativeTracking(tracker, {
 | maxDuration | number | 3600000 | 最大单页时长（ms），防止异常超长数据 |
 | checkInterval | number | 1000 | 兼容旧配置。工作区版本按无操作截止时间检查，已停用固定间隔轮询 |
 
-### Hooks
-#### useTrackInit(config: TrackGlobalConfigInput)
-- 作用：一站式初始化埋点系统，整合 `setTrackGlobalConfig` + 批量上报初始化 + `useTrackRetryListener`，简化全局配置流程
-- 特性：
-   1. 在应用入口挂载一次，建议传入引用稳定的配置对象
-   2. 自动根据 `enableBatch` 初始化/销毁批量上报调度器
-   3. 内部自动调用 `useTrackRetryListener` 启用失败重试监听
-- 适用场景：替代手动调用 `setTrackGlobalConfig` + `useTrackRetryListener`，简化入口配置代码
-
-  | 参数 | 类型 | 必填 | 说明 |
-  |------|------|------|------|
-  | config | TrackGlobalConfigInput | 是 | 全局埋点配置（同 `setTrackGlobalConfig` 参数） |
-  | 返回值 | void | - | 无返回值 |
-
-#### useTrackRetryListener()
-- 作用：全局监听页面状态（初始化/切回标签页/浏览器空闲），自动触发失败埋点重试
-- 特性：内置防并发机制，避免重复执行重试流程
-- 注意：全局只需调用一次，建议放在项目入口；使用 `useTrackInit` 时无需手动调用
-
-#### useTrackClick(eventName, baseParams?, config?)
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| eventName | string | 是 | 埋点事件名 |
-| baseParams | `Record<string, any>` | 否 | 基础业务参数 |
-| config | TrackConfig | 否 | 可设置该事件的开关、单发地址和批量开关 |
-| 返回值 | (e?, extraParams?) => void | - | 点击事件处理函数，可追加动态参数 |
-
-#### `useTrackExposure<T extends HTMLElement>(eventName, baseParams?, config?)`
-返回绑定到目标元素的对象 ref。工作区版本修正了 1.0.8 在低比例时提前上报的问题。元素须有面积、处于前台且实际可见比例达到阈值。单个 Hook 可设置 `exposureDuration`（默认 0 ms）和 `exposureKey`。业务键变化会清空旧计时和首次上报标记，单纯更新业务参数不会重置计时。
-
-`exposureOnce` 默认为 `true`，去重限于本次 Hook 绑定。设为 `false` 且等待为 0 时沿用旧版的重复回调行为，等待大于 0 时每段连续可见最多报一次。跨组件重挂去重可在 Provider 内使用对象式曝光并设置 `scope: 'page'` 和稳定的 `exposureKey`。
-
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| eventName | string | 是 | 埋点事件名 |
-| baseParams | `Record<string, any>` | 否 | 基础业务参数，会和曝光自动采集参数合并上报 |
-| config | TrackConfig | 否 | 曝光选项和上报开关 |
-| 泛型 T | T extends HTMLElement | 否 | 可选，指定 ref 绑定的 DOM 元素类型（默认 `HTMLElement`） |
-| 返回值 | `React.RefObject<T>` | - | 需绑定到目标元素的 ref，类型与泛型 T 一致 |
-
-#### useTrackPageStay(eventName, baseParams?, config?)
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| eventName | string | 是 | 埋点事件名 |
-| baseParams | `Record<string, any>` | 否 | 基础业务参数 |
-| config | TrackConfig | 否 | 可设置该事件的开关、单发地址和批量开关 |
-
-- 自动监听：页面显隐、用户操作（鼠标/键盘/滚动/触摸）、无操作超时、组件卸载、页面关闭
-- 核心逻辑：
-   1. 页面可见时记录用户操作，无操作超时或切后台时暂停计时
-   2. 重新活跃时开始新的计时片段，按片段分别上报
-   3. 有效时长 = 最后活跃时间 - 计时开始时间（自动截断最大时长，过滤最小时长）
-- 上报时机：
-   1. 无操作超时 → 暂停计时并走默认上报逻辑（支持批量）
-   2. 组件卸载 → 暂停计时并走默认上报逻辑（支持批量）
-   3. 页面隐藏 → 暂停计时并绕过批量队列，尝试直接单发
-- 上报自动携带字段：`stayTime: 有效时长(ms)`
-
-#### useTrackFirstRender(eventName, baseParams?, config?)
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| eventName | string | 是 | 埋点事件名 |
-| baseParams | `Record<string, any>` | 否 | 基础业务参数（如组件名称、页面标识等固定参数） |
-| config | TrackConfig | 否 | 可设置该事件的开关、单发地址和批量开关 |
-| 返回值 | void | - | 无返回值，Hook 内部自动触发埋点，无需手动调用 |
-
-#### useTrackCustom(eventName, baseParams?, config?)
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| eventName | string | 是 | 埋点事件名 |
-| baseParams | `Record<string, any>` | 否 | 基础业务参数 |
-| config | TrackConfig | 否 | 可设置该事件的开关、单发地址和批量开关 |
-| 返回值 | (extraParams?) => void | - | 手动触发埋点的函数 |
-
-### 工具函数
-#### `retryFailedTracks(force?: boolean): Promise<void>`
-增强型失败埋点重试函数，支持批量/单条自适应重试，内置指数退避算法和防并发机制。
-
-| 参数 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| force | boolean | false | 是否强制立即重试（忽略指数退避时间） |
-| 返回值 | `Promise<void>` | - | 重试流程完成的 Promise |
-
-### 通用类型
+### 兼容接口类型
 
 [完整类型定义](src/types.ts)由包入口导出。配置和事件参数的用途如下。
 
@@ -604,120 +650,6 @@ const dispose = enableDeclarativeTracking(tracker, {
 | `FailedTrackParams` | 失败事件，包含 `retryTime` 和可选的 `retryCount` |
 
 工作区版本在接收事件时保存上报地址、协议、页面和时间。全局 `enable: false` 会暂停接收和所有新请求，单个 Hook 无法绕过。旧版缓存没有保存原目标，恢复这些记录仍使用当前全局配置，升级前请核对目标。
-
-## 核心能力说明
-### 批量上报机制
-1. 各实例按目标地址分别排队，达到 `batchSize`、末次入队后经过 `batchInterval` 或页面隐藏时尝试发送。页面隐藏监听仍需初始化。
-2. 可配置 `maxWait` 限制首条事件的等待时间，`maxBytes` 限制单个批次的字节数。批量请求沿用 `{ tracks: [...] }`。
-3. 单个 Hook 可以设置 `enableBatch: false` 走单发。单发和批量失败均按内部事件 ID 维护，默认保留最近 100 条失败记录。
-
-### 页面隐藏时的发送策略
-
-页面进入 `hidden` 或触发 `pagehide` 时，批量模块尝试立即发送队列，React 停留 Hook 走单发。请求带有 [`keepalive: true`](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit#keepalive)。浏览器可能在页面卸载后继续发送，但请求体大小、网络状态和页面销毁时机都会影响结果。只有客户端仍能执行失败回调且本地存储可写时，才有机会缓存失败记录。
-
-### 增强型失败重试机制
-#### 核心流程
-1. 首次上报失败时尝试将事件写入 `localStorage`，便于页面刷新后补报。
-2. 每轮检查先清除重试次数已达到 `maxRetryTimes` 的记录。
-3. 按指数退避计算每条记录的最短等待时间，到期后在下一次检查时尝试发送。
-   ```
-   重试延迟时间 = initialDelay * (delayMultiplier ^ 当前重试次数)
-   ```
-   例如：初始延迟 1s，倍数 2 → 第1次重试延迟 1s，第2次 2s，第3次 4s...
-4. **自适应重试**：
-   - 批量事件按原目标分组，按条数和字节限制分批补报
-   - 单发事件逐条发往原地址，失败单条不影响其他
-5. **状态更新**：
-   - 重试成功：从失败队列移除对应埋点
-   - 重试失败：自动更新 `retryCount` 和 `retryTime`，等待下次重试
-6. **重试时机**：
-   - 重试监听挂载 3 秒后检查一次
-   - 切回前台或前台恢复联网时检查
-   - 每 30 秒预约一次空闲检查，空闲回调的超时参数为 30 秒。不支持空闲回调的环境直接执行前台检查
-   - 埋点上报成功后自动触发重试
-   - 可通过 `retryFailedTracks` 手动触发
-
-#### 防并发保护
-- 同一实例只运行一轮补报，结束后释放标记。补报期间新失败的其他事件会保留。
-
-### 页面停留时长逻辑
-1. 监听鼠标按下和移动、键盘按下、滚动与触摸开始，按单调时钟更新最后活跃时间
-2. **计时规则**：
-   - 页面可见时自动开始计时，隐藏、超时和卸载共用一次结算，发送前清空起点
-   - 用户无操作超时（`timeout`）暂停计时，并进行上报。重新操作时恢复计时
-   - 有效时长 = 最后活跃时间 - 计时开始时间（仅统计真实活跃时段）
-   - 自动过滤 < `minDuration` 的无效时长，截断 > `maxDuration` 的异常时长
-3. **上报时机与策略**：
-   - **无操作超时/组件卸载**：走默认上报逻辑（支持批量），保证常规场景下的性能
-   - **页面隐藏**时使用 `enableBatch: false` 单发，避免最后一段停留时长继续等待批量定时器
-
-### 初始化简化逻辑（useTrackInit）
-1. 建议在应用入口挂载一次，配置更新与监听注册分开处理
-2. 自动执行：
-   - `setTrackGlobalConfig` 配置全局参数
-   - `InitBatchTracker` 初始化批量上报调度器（仅当 `enableBatch: true` 时）
-   - `useTrackRetryListener` 启用失败重试监听
-3. 组件卸载时自动执行 `DestroyBatchTracker` 清理批量上报定时器
-
-## 适配说明
-- React 版本：支持 React 16.8+（Hooks 最低兼容版本）
-- Next.js 版本：支持 Next.js 13+（App Router/Pages Router）
-- 曝光采集依赖 `IntersectionObserver`，发送依赖 `fetch`。不支持 `requestIdleCallback` 时，重试检查使用定时器。
-
-## 常见问题
-### Q1: TS7016 类型声明找不到？
-A: 确保安装的是最新版本，若仍报错，可在项目中添加类型声明文件：
-```ts
-// types/react-track-hooks.d.ts
-declare module 'react-track-hooks';
-```
-
-### Q2: 曝光埋点不触发？
-A: 检查：
-1. ref 是否绑定到当前可见的 DOM 节点。
-2. 观察器回调中的 `isIntersecting` 是否为真，元素是否有面积，前台可见比例与连续时长是否均达标。
-3. 开启 `exposureOnce` 后，当前 Hook 实例是否已经上报过。
-4. 全局和单个埋点的开关是否允许采集。
-
-### Q3: 批量上报不生效？
-A: 检查：
-1. 全局/单个埋点的 `enableBatch` 是否为 `true`；
-2. `batchTrackUrl` 是否配置正确；
-3. 队列长度是否未达到 `batchSize` 且未到 `batchInterval` 时间。
-
-### Q4: 埋点上报失败不重试？
-A: 确保：
-1. 已调用 `useTrackRetryListener()`（使用 `useTrackInit` 则自动调用）；
-2. 重试次数未超过 `maxRetryTimes`；
-3. localStorage 未被禁用（失败埋点依赖 localStorage 存储）；
-4. 重试时间未到（可通过 `retryFailedTracks(true)` 强制重试验证）。
-
-### Q5: 批量重试后部分埋点仍显示失败？
-A: 默认 HTTP 适配器按整批状态判断结果。独立 Core 与 Browser 也支持自定义传输返回逐条回执。
-- 接口返回 2xx → 所有埋点视为成功，从失败队列移除
-- 接口返回非 2xx/网络错误 → 所有埋点视为失败，更新重试次数
-
-### Q6: 页面停留时长不准？
-A: 本 Hook 统计的是**有效活跃时长**：
-- 用户无操作超时 → 暂停计时
-- 页面切后台 → 进行上报
-- 重新操作 → 恢复计时
-  并非从打开到关闭的自然时间。
-
-### Q7: 页面关闭/刷新时停留时长会丢失吗？
-A: 有可能。页面隐藏时 Hook 会尝试单发最后一段有效时长，具体限制见[页面隐藏时的发送策略](#页面隐藏时的发送策略)。
-
-### Q8: 如何控制多久无操作算“离开”？
-A: 配置 `pageStayConfig.timeout`，默认 30 分钟。
-
-### Q9: useTrackInit 和手动配置的区别？
-A:
-1. `useTrackInit` 是对 `setTrackGlobalConfig` + `InitBatchTracker` + `useTrackRetryListener` 的封装，简化初始化代码；
-2. 手动配置需分别调用多个方法，`useTrackInit` 一键完成；
-3. `useTrackInit` 卸载时清理批量监听。最后一个重试监听卸载时释放共享定时器和事件监听。
-
-### Q10: 页面直接关闭/刷新，批量埋点会丢失吗？
-A: 有可能。如果页面退出时还有未发送的内存队列，或者失败回调没有执行，事件仍可能丢失。详见[页面隐藏时的发送策略](#页面隐藏时的发送策略)。
 
 ## 许可证
 MIT © [liujingmin](https://github.com/PassingTraveller111)
