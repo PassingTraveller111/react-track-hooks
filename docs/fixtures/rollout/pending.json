@@ -1,0 +1,20 @@
+{
+  "stage": "internal",
+  "eventName": "trial_click",
+  "version": "compat-v1",
+  "hours": 0,
+  "minUnits": null,
+  "deterministicPassed": null,
+  "manualRollback": null,
+  "receiptVerified": null,
+  "benefitVerified": null,
+  "safety": {
+    "misroutes": null,
+    "forbiddenFields": null,
+    "disabledRequests": null,
+    "duplicateWrites": null,
+    "unmatched": null
+  },
+  "approvals": { "frontend": null, "receiver": null, "data": null },
+  "pairs": []
+}

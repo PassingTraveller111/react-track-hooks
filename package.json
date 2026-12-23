@@ -13,9 +13,27 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit",
-    "build": "rm -rf dist && rollup -c",
-    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+    "typecheck": "tsc --noEmit && tsc -p pilot/tsconfig.json && tsc -p examples/tsconfig.json",
+    "demo": "vite --config examples/vite.config.mjs",
+    "demo:build": "tsc -p examples/tsconfig.json && node examples/build.mjs",
+    "demo:check": "npm run demo:build && node examples/check.mjs",
+    "demo:next": "npm --prefix examples/next run dev",
+    "demo:next:build": "npm --prefix examples/next run build",
+    "demo:next:check": "npm run demo:next:build && node examples/check.mjs --next",
+    "build": "rm -rf dist && rollup -c --forceExit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build",
+    "pilot:baseline": "node pilot/replay.mjs --baseline",
+    "pilot:replay": "node pilot/replay.mjs",
+    "pilot:browser": "node pilot/browser-check.mjs",
+    "pilot:html": "node pilot/check-declarative.mjs",
+    "pilot:cms": "node pilot/build-cms.mjs",
+    "pilot:react": "node pilot/check-react.mjs",
+    "pilot:delivery": "node pilot/validation/delivery.mjs",
+    "pilot:performance": "node pilot/validation/performance.mjs",
+    "pilot:drill": "node pilot/validation/drill.mjs",
+    "pilot:gate": "node pilot/validation/gate.mjs",
+    "pilot:phase5": "npm run pilot:delivery && npm run pilot:performance && npm run pilot:drill && npm run pilot:gate",
+    "pilot": "vite --config pilot/vite.config.ts"
   },
   "keywords": [
     "react",
@@ -42,15 +60,64 @@
     "@types/react": "^18.2.48",
     "@types/react-dom": "^18.2.18",
     "jsdom": "^29.1.1",
+    "puppeteer-core": "26.3.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "rollup": "^4.9.6",
     "rollup-plugin-dts": "^6.1.0",
+    "sa-sdk-javascript": "1.29.1",
     "tslib": "^2.6.2",
     "typescript": "^5.3.3",
+    "vite": "8.1.4",
     "vitest": "^4.1.10"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "node": "./dist/index.cjs.js",
+      "import": "./dist/index.esm.js",
+      "default": "./dist/index.cjs.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.mjs",
+      "default": "./dist/core.cjs.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.mjs",
+      "default": "./dist/browser.cjs.js"
+    },
+    "./browser/declarative": {
+      "types": "./dist/declarative.d.ts",
+      "import": "./dist/declarative.mjs",
+      "default": "./dist/declarative.cjs.js"
+    },
+    "./package.json": "./package.json",
+    "./dist/*": "./dist/*"
+  },
+  "typesVersions": {
+    "*": {
+      "core": [
+        "dist/core.d.ts"
+      ],
+      "browser/declarative": [
+        "dist/declarative.d.ts"
+      ],
+      "browser": [
+        "dist/browser.d.ts"
+      ]
+    }
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   }
 }

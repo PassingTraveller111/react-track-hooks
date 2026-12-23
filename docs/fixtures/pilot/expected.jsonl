@@ -1,0 +1,10 @@
+{"caseId":"C1","destination":"/track","event":{"pageViewId":"visit-42","timestamp":10,"eventName":"trial_click","buttonId":"trial","position":"hero","action":1}}
+{"caseId":"C1","destination":"/track","event":{"pageViewId":"visit-42","timestamp":30,"eventName":"trial_click","buttonId":"trial","position":"hero","action":2}}
+{"caseId":"C1","destination":"/track","event":{"pageViewId":"visit-42","timestamp":40,"eventName":"trial_success","requestId":"req-2","result":"ok"}}
+{"caseId":"E1-1000","destination":"/track","event":{"pageViewId":"visit-42","timestamp":1000,"eventName":"card_exposure","cardId":"A","position":1,"exposureKey":"recommend/A"}}
+{"caseId":"E2","destination":"/track","event":{"pageViewId":"visit-42","timestamp":3000,"eventName":"card_exposure","cardId":"A","position":1,"exposureKey":"recommend/A"}}
+{"caseId":"E3","destination":"/track","event":{"pageViewId":"visit-42","timestamp":1600,"eventName":"card_exposure","cardId":"B","position":1,"exposureKey":"recommend/B"}}
+{"caseId":"S1","destination":"/track","event":{"pageViewId":"visit-42","timestamp":3000,"eventName":"page_stay","segment":1,"stayTime":3000}}
+{"caseId":"T1","destination":"/a","event":{"pageViewId":"visit-42","timestamp":0,"eventName":"A","sourceId":"A","url":"http://localhost:3000/pilot"}}
+{"caseId":"T1","destination":"/b","event":{"pageViewId":"visit-42","timestamp":20,"eventName":"B","sourceId":"B","url":"http://localhost:3000/pilot"}}
+{"caseId":"T2-offline","destination":"/track","event":{"pageViewId":"visit-42","timestamp":10,"eventName":"trial_click","buttonId":"trial","position":"hero","action":1}}

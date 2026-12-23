@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "paths": { "@pilot/legacy": ["../src/index.ts"] }
+  },
+  "include": ["main.tsx", "markup.ts", "cms/demo.ts", "comparison/**/*.ts", "comparison/**/*.tsx"]
+}

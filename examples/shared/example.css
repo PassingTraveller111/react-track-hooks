@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#191e32;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{width:min(92%,940px);margin:7vh auto}
+h1{font-size:32px;letter-spacing:-1px;margin:22px 0 0}
+h2{font-size:20px;margin:0 0 14px}
+p{color:#616c85;margin:8px 0 25px}
+a{color:#6049e9;text-decoration:none}
+.example{display:grid;grid-template-columns:1.13fr 1fr;gap:22px;margin:24px 0}
+section{border:1px solid #e2e5ee;background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 4px 18px #24255204;min-width:0}
+img{display:block;width:100%;aspect-ratio:2}
+.pad{padding:22px}
+.buttons{display:flex;gap:10px}
+button{background:#6049e9;color:white;font:inherit;font-size:14px;border:none;border-radius:9px;padding:10px 19px;cursor:pointer}
+button+button{background:#f1edff;color:#6049e9}
+button:hover{filter:brightness(.95)}
+button:focus-visible{outline:3px solid #b8a6ff;outline-offset:3px}
+pre{background:#f6f7fb;color:#494181;font:13px/1.55 monospace;padding:14px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px}
+#events{height:290px;overflow:auto}
+#events:empty:before{content:"等待事件…";color:#69738a}
+@media(max-width:720px){.example{grid-template-columns:1fr}main{margin:30px auto}.pad{padding:18px}h1{font-size:26px}}

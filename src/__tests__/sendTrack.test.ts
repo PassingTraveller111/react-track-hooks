@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TrackType } from '../types';
 import { resetTrackGlobalConfig, setTrackGlobalConfig } from '../track/config';
 import {
-    BATCH_TRACK_QUEUE,
     DestroyBatchTracker,
     InitBatchTracker,
     processBatchQueue,
@@ -20,13 +19,12 @@ const setVisibilityState = (value: DocumentVisibilityState) => {
 describe('sendTrack', () => {
     beforeEach(() => {
         resetTrackGlobalConfig();
-        BATCH_TRACK_QUEUE.length = 0;
         setVisibilityState('visible');
     });
 
     afterEach(() => {
         DestroyBatchTracker();
-        BATCH_TRACK_QUEUE.length = 0;
+        resetTrackGlobalConfig();
     });
 
     it('does not send when tracking is disabled', async () => {
@@ -85,9 +83,10 @@ describe('sendTrack', () => {
 
         await sendTrack({ eventName: 'queued', type: TrackType.CLICK }, {});
 
-        expect(BATCH_TRACK_QUEUE).toHaveLength(1);
-        expect(BATCH_TRACK_QUEUE[0]).toMatchObject({ eventName: 'queued', type: TrackType.CLICK });
         expect(fetch).not.toHaveBeenCalled();
+        await processBatchQueue();
+        const body = JSON.parse(String(vi.mocked(fetch).mock.calls[0][1]?.body));
+        expect(body.tracks).toMatchObject([{ eventName: 'queued', type: TrackType.CLICK }]);
     });
 
     it('uses hook trackUrl over global trackUrl for single requests', async () => {
@@ -116,7 +115,8 @@ describe('sendTrack', () => {
         expect(fetch).toHaveBeenCalledWith('/batch-track', expect.objectContaining({ method: 'POST' }));
         const body = JSON.parse(vi.mocked(fetch).mock.calls[0][1]?.body as string);
         expect(body.tracks).toHaveLength(2);
-        expect(BATCH_TRACK_QUEUE).toHaveLength(0);
+        await processBatchQueue();
+        expect(fetch).toHaveBeenCalledTimes(1);
     });
 
     it('flushes batch queue by batchInterval', async () => {
@@ -135,7 +135,8 @@ describe('sendTrack', () => {
         await vi.advanceTimersByTimeAsync(1000);
 
         expect(fetch).toHaveBeenCalledWith('/batch-track', expect.objectContaining({ method: 'POST' }));
-        expect(BATCH_TRACK_QUEUE).toHaveLength(0);
+        await processBatchQueue();
+        expect(fetch).toHaveBeenCalledTimes(1);
     });
 
     it('stores tracks in failed queue when batch upload fails', async () => {
@@ -147,7 +148,7 @@ describe('sendTrack', () => {
             enableBatch: true,
             batchConfig: { batchSize: 10, batchInterval: 5000 },
         });
-        BATCH_TRACK_QUEUE.push({ eventName: 'failed_batch', type: TrackType.CLICK });
+        await sendTrack({ eventName: 'failed_batch', type: TrackType.CLICK });
 
         await processBatchQueue({});
 
@@ -169,13 +170,14 @@ describe('sendTrack', () => {
             batchConfig: { batchSize: 10, batchInterval: 5000 },
         });
         InitBatchTracker({});
-        BATCH_TRACK_QUEUE.push({ eventName: 'hidden_batch', type: TrackType.CLICK });
+        await sendTrack({ eventName: 'hidden_batch', type: TrackType.CLICK });
 
         setVisibilityState('hidden');
         document.dispatchEvent(new Event('visibilitychange'));
 
         await waitFor(() => expect(fetch).toHaveBeenCalledWith('/batch-track', expect.any(Object)));
-        expect(BATCH_TRACK_QUEUE).toHaveLength(0);
+        await processBatchQueue();
+        expect(fetch).toHaveBeenCalledTimes(1);
     });
 
     it('does not flush on hidden after DestroyBatchTracker removes listener', async () => {
@@ -188,13 +190,14 @@ describe('sendTrack', () => {
         });
         InitBatchTracker({});
         DestroyBatchTracker();
-        BATCH_TRACK_QUEUE.push({ eventName: 'destroyed_listener', type: TrackType.CLICK });
+        await sendTrack({ eventName: 'destroyed_listener', type: TrackType.CLICK });
 
         setVisibilityState('hidden');
         document.dispatchEvent(new Event('visibilitychange'));
 
         await Promise.resolve();
         expect(fetch).not.toHaveBeenCalled();
-        expect(BATCH_TRACK_QUEUE).toHaveLength(1);
+        await processBatchQueue();
+        expect(fetch).toHaveBeenCalledTimes(1);
     });
 });

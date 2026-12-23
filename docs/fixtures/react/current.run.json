@@ -1,0 +1,72 @@
+{
+  "runId": "current-2026-12-23T08-57-37.736Z",
+  "commit": "8f75e7eb21ffc2f3a65838c510412d009092b278",
+  "dirty": true,
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "platform": "darwin",
+  "arch": "arm64",
+  "checks": {
+    "npm run typecheck": 0,
+    "npm test -- src/__tests__ --silent": 0,
+    "npm run build": 0,
+    "npm test -- pilot --silent": 0
+  },
+  "sourceSHA256": "5d5f8fff3771475d481f85dc77643e846ba000f58ef7b9510eb1b4750fe89395",
+  "pilotSHA256": "8a8b32babda96a8b645049f6934f7ca36abed34cfca2fd0b650f9178f8b3c46a",
+  "version": "1.0.8",
+  "lockVersion": "1.0.8",
+  "lockSHA256": "10d255f838d0a69db4ea9d38e722c7d1d9c199dbca0df1caa37d19030adee272",
+  "reactVersion": "18.2.0",
+  "vitest": "4.1.10",
+  "jsdom": "29.1.1",
+  "esm": {
+    "bytes": 50876,
+    "gzip9": 13532
+  },
+  "manual": {
+    "expected": 10,
+    "captured": 10,
+    "attempts": 10,
+    "requests": 9,
+    "received": 9,
+    "written": 9,
+    "differences": 1
+  },
+  "hooks": {
+    "expected": 10,
+    "captured": 10,
+    "attempts": 11,
+    "requests": 10,
+    "received": 10,
+    "written": 10,
+    "differences": 0
+  },
+  "browser": {
+    "expected": 10,
+    "captured": 10,
+    "attempts": 11,
+    "requests": 10,
+    "received": 10,
+    "written": 10,
+    "differences": 0
+  },
+  "compat": {
+    "expected": 10,
+    "captured": 11,
+    "attempts": 12,
+    "requests": 11,
+    "received": 11,
+    "written": 11,
+    "differences": 5
+  },
+  "react": {
+    "expected": 10,
+    "captured": 10,
+    "attempts": 11,
+    "requests": 10,
+    "received": 10,
+    "written": 10,
+    "differences": 0
+  }
+}

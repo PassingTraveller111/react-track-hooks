@@ -1,0 +1,11 @@
+{"caseId":"C1","event":{"eventName":"trial_click","type":"click","pageViewId":"visit-42","buttonId":"trial","position":"hero","clientX":0,"clientY":0,"action":1,"timestamp":10}}
+{"caseId":"C1","event":{"eventName":"trial_click","type":"click","pageViewId":"visit-42","buttonId":"trial","position":"hero","clientX":0,"clientY":0,"action":2,"timestamp":30}}
+{"caseId":"C1","event":{"eventName":"trial_success","type":"custom","pageViewId":"visit-42","requestId":"req-2","result":"ok","timestamp":40}}
+{"caseId":"E1-999","event":{"pageViewId":"visit-42","cardId":"A","position":1,"exposureKey":"recommend/A","eventName":"card_exposure","type":"exposure","intersectionRatio":0.5,"boundingClientRect":{"x":0,"y":0,"width":100,"height":100,"top":0,"right":100,"bottom":100,"left":0},"exposureTime":0,"timestamp":0}}
+{"caseId":"E1-1000","event":{"pageViewId":"visit-42","cardId":"A","position":1,"exposureKey":"recommend/A","eventName":"card_exposure","type":"exposure","intersectionRatio":0.5,"boundingClientRect":{"x":0,"y":0,"width":100,"height":100,"top":0,"right":100,"bottom":100,"left":0},"exposureTime":0,"timestamp":0}}
+{"caseId":"E2","event":{"pageViewId":"visit-42","cardId":"A","position":1,"exposureKey":"recommend/A","eventName":"card_exposure","type":"exposure","intersectionRatio":0.6,"boundingClientRect":{"x":0,"y":0,"width":100,"height":100,"top":0,"right":100,"bottom":100,"left":0},"exposureTime":200,"timestamp":200}}
+{"caseId":"E3","event":{"pageViewId":"visit-42","cardId":"A","position":1,"exposureKey":"recommend/A","eventName":"card_exposure","type":"exposure","intersectionRatio":0.6,"boundingClientRect":{"x":0,"y":0,"width":100,"height":100,"top":0,"right":100,"bottom":100,"left":0},"exposureTime":0,"timestamp":0}}
+{"caseId":"S1","event":{"pageViewId":"visit-42","segment":1,"eventName":"page_stay","type":"page_stay","stayTime":3000,"timestamp":3000}}
+{"caseId":"T1","event":{"eventName":"A","type":"custom","sourceId":"A","pageViewId":"visit-42","timestamp":0}}
+{"caseId":"T1","event":{"eventName":"B","type":"custom","sourceId":"B","pageViewId":"visit-42","timestamp":20}}
+{"caseId":"T2-offline","event":{"eventName":"trial_click","type":"click","pageViewId":"visit-42","buttonId":"trial","position":"hero","clientX":0,"clientY":0,"action":1,"timestamp":10}}

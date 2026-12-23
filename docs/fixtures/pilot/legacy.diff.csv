@@ -1,0 +1,12 @@
+caseId,kind,id,field,expected,actual
+"E1-10","unexpected","[""E1-10"",""visit-42"",""card_exposure"",""recommend/A"",null]","","",""
+"E1-49","unexpected","[""E1-49"",""visit-42"",""card_exposure"",""recommend/A"",null]","","",""
+"E1-999","unexpected","[""E1-999"",""visit-42"",""card_exposure"",""recommend/A"",null]","","",""
+"E1-1000","time","[""E1-1000"",""visit-42"",""card_exposure"",""recommend/A"",null]","timestamp","1000","0"
+"E2","time","[""E2"",""visit-42"",""card_exposure"",""recommend/A"",null]","timestamp","3000","0"
+"E3","unexpected","[""E3"",""visit-42"",""card_exposure"",""recommend/A"",null]","","",""
+"S1","duplicate","[""S1"",""visit-42"",""page_stay"",null,1]","","",""
+"T1","target","[""T1"",""visit-42"",""A"",""A"",null]","destination","/a","/b"
+"T1","time","[""T1"",""visit-42"",""A"",""A"",null]","timestamp","0","20"
+"T2-offline","time","[""T2-offline"",""visit-42"",""trial_click"",""trial"",1]","timestamp","10","10010"
+"E3","missing","[""E3"",""visit-42"",""card_exposure"",""recommend/B"",null]","","",""

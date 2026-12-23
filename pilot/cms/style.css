@@ -1,0 +1,65 @@
+:root { color: #1c3430; background: #f5f7f6; font: 15px/1.55 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+header { background: #fff; border-bottom: 1px solid #dee5e1; }
+.brand, main { width: min(1090px, 92%); margin: auto; }
+.brand, .heading, .panel-head, .card-body, .buttons, footer, strong { display: flex; align-items: center; gap: 12px; }
+.brand { height: 66px; font-size: 14px; }
+strong { font: 600 16px ui-monospace, monospace; gap: 9px; }
+.brand svg { width: 28px; }
+.brand span { border-left: 1px solid #d1ddd7; padding-left: 12px; color: #5a706b; }
+.brand small { margin-left: auto; color: #146554; }
+.brand small::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #329c74; }
+.heading, .panel-head, .card-body, footer { justify-content: space-between; }
+.heading { margin: 42px 0 25px; flex-wrap: wrap; gap: 20px; }
+h1 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.035em; margin-bottom: 4px; }
+h2 { font-size: 17px; }
+h3 { font-size: 21px; }
+p, footer, .meta { color: #60746e; font-size: 14px; }
+fieldset { display: flex; background: #e5ebe8; border: none; border-radius: 10px; padding: 4px; margin: 0; }
+label { position: relative; cursor: pointer; }
+label input { position: absolute; opacity: 0; }
+label span { display: block; padding: 7px 14px; color: #4c665d; font-size: 14px; border-radius: 7px; }
+input:focus-visible + span { outline: 2px solid #157762; }
+input:checked + span { background: white; color: #115a4a; font-weight: 600; box-shadow: 0 1px 4px #183b3020; }
+.grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; }
+section { min-width: 0; background: #fff; border: 1px solid #dce4e0; border-radius: 16px; padding: 24px; }
+.panel-head { height: 32px; margin-bottom: 19px; }
+.meta, time, pre { font-family: ui-monospace, monospace; }
+#cms { background: #f4f7f5; border-radius: 11px; min-height: 245px; }
+#cms:empty { display: grid; place-items: center; color: #60746e; }
+#cms:empty::after { content: '卡片已移除'; }
+article { border-radius: 11px; overflow: hidden; border: 1px solid #dee6df; }
+.scene { display: block; width: 100%; aspect-ratio: 48/17; --sky: #a6d7dd; --far: #83b4ad; --near: #4d9687; --front: #21594f; }
+[data-track-id="B"] .scene { --sky: #e4ae90; --far: #c68c73; --near: #806f70; --front: #3a4852; }
+.card-body { padding: 17px 20px; background: #fff; }
+#route { background: #fff; padding: 0 20px 17px; }
+.card-body small { color: #62756e; }
+button { font: inherit; font-size: 14px; border-radius: 8px; padding: 8px 13px; border: 1px solid #cfdcd6; color: inherit; background: #fff; cursor: pointer; }
+button:hover { border-color: #146554; color: #146554; }
+button:disabled { opacity: .5; cursor: default; }
+article button { background: #125e4c; color: white; border: none; }
+article button:hover { color: white; background: #174c41; }
+.buttons { flex-wrap: wrap; gap: 8px; margin: 19px 0 14px; }
+#tip { min-height: 44px; }
+#clear { color: #146554; padding: 0; border: none; }
+#count { font-size: 13px; color: #146554; background: #e6f3ed; padding: 2px 7px; border-radius: 6px; }
+#events { max-height: 380px; overflow: auto; }
+#empty { text-align: center; padding: 70px 16px; }
+details { border-top: 1px solid #e5ebe8; padding: 15px 0; }
+summary { cursor: pointer; font: 14px/1.6 ui-monospace, monospace; }
+summary span { display: block; font: 13px system-ui; color: #62756e; margin: 5px 0 0 18px; }
+time { float: right; color: #62756e; font-size: 12px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f5f7f6; padding: 12px; font-size: 12px; border-radius: 8px; }
+footer { margin: 20px 0 38px; }
+@media (max-width: 780px) {
+  .grid { grid-template-columns: minmax(0,1fr); gap: 15px; }
+  .heading { margin: 25px 0 20px; }
+  section { padding: 16px; }
+  .brand span { display: none; }
+  h3 { font-size: 17px; }
+  .card-body { padding: 14px; }
+  .buttons button { padding: 7px 9px; font-size: 13px; }
+  #cms { min-height: 0; }
+  #cms:empty { min-height: 180px; }
+}

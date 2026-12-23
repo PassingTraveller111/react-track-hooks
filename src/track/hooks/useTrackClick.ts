@@ -1,28 +1,21 @@
-import {TrackConfig, TrackType} from "../../types";
-import {useTrack} from "./useTrack";
-import {useCallback} from "react";
+import { useCallback, type MouseEvent as ReactMouseEvent } from 'react'
+import { clickProperties } from '../../browser/collectors/click'
+import { deliveryOptions, useCommitted, useOptionalTracker } from '../../react/context'
+import { TrackConfig, TrackType } from '../../types'
+import { useTrack } from './useTrack'
 
-/**
- * 点击埋点 Hook - 封装点击事件的埋点逻辑，返回点击处理函数
- * @param eventName 点击事件名称（必填）
- * @param customParams 自定义埋点参数（可选）
- * @param config 埋点配置项（可选）
- * @returns 点击事件处理函数（支持接收鼠标事件和额外参数）
- */
-export const useTrackClick = (
-    eventName: string,
-    customParams: Record<string, any> = {},
-    config: TrackConfig = {}
-) => {
-    const { triggerTrack } = useTrack(
-        { eventName, type: TrackType.CLICK, ...customParams },
-        config
-    );
-
-    const handleClick = useCallback((e?: React.MouseEvent, extraParams = {}) => {
-        const clickParams = { clientX: e?.clientX || 0, clientY: e?.clientY || 0, ...extraParams };
-        triggerTrack(clickParams);
-    }, [triggerTrack]);
-
-    return handleClick;
-};
+export function useTrackClick(eventName: string, customParams: Record<string, any> = {}, config: TrackConfig = {}) {
+    const tracker = useOptionalTracker()
+    const latest = useCommitted({ eventName, customParams, config })
+    const { triggerTrack } = useTrack({ eventName, type: TrackType.CLICK, ...customParams }, config)
+    return useCallback((event?: ReactMouseEvent, extraParams = {}) => {
+        const native = event?.nativeEvent
+        const { eventName, customParams, config } = latest.current
+        if (config.enable === false) return
+        if (tracker && native) {
+            tracker.click.capture(native, {
+                eventName, params: { ...customParams, ...extraParams }, delivery: deliveryOptions(config),
+            })
+        } else triggerTrack(clickProperties(native ?? event, extraParams))
+    }, [tracker, latest, triggerTrack])
+}

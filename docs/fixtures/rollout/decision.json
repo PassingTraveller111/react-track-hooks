@@ -1,0 +1,26 @@
+{
+  "decision": "HOLD",
+  "reasons": [
+    "incomplete-safety-evidence",
+    "under-24-hours",
+    "deterministicPassed",
+    "manualRollback",
+    "receiptVerified",
+    "benefitVerified",
+    "signoff-frontend",
+    "signoff-receiver",
+    "signoff-data",
+    "insufficient-units",
+    "interval-unavailable"
+  ],
+  "stats": {
+    "units": 0,
+    "actions": 0,
+    "measured": {
+      "correctnessDelta": null,
+      "p95Increase": null
+    },
+    "interval": null
+  },
+  "next": null
+}

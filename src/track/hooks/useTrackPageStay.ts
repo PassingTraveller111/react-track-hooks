@@ -1,167 +1,34 @@
-import { TrackConfig, TrackType } from "../../types";
-import { useTrack } from "./useTrack";
-import { useEffect, useRef } from "react";
-import { getTrackGlobalConfig } from "../config";
+import { useEffect } from 'react'
+import { bindCollectors } from '../../compat/collectors'
+import { deliveryOptions, useCommitted, useOptionalTracker } from '../../react/context'
+import { TrackConfig, TrackType } from '../../types'
+import { getTrackGlobalConfig } from '../config'
+import { useTrack } from './useTrack'
 
-// 默认配置（兜底值，全局配置可覆盖）
-const DEFAULT_PAGE_STAY_CONFIG = {
-    timeout: 30 * 60 * 1000,      // 30分钟无操作 → 暂停计时
-    minDuration: 2000,            // 最小有效时长2秒，低于不上报
-    maxDuration: 60 * 60 * 1000,   // 最大单页时长60分钟，防止异常数据
-    checkInterval: 1000,          // 每秒检查一次活跃状态
-};
-
-/**
- * 页面停留时长埋点 Hook - 自动监听页面/组件的停留时长并上报
- * @param eventName 停留时长事件名称（必填）
- * @param customParams 自定义埋点参数（可选）
- * @param config 埋点配置项（可选）
- */
-export const useTrackPageStay = (
+export function useTrackPageStay(
     eventName: string,
     customParams: Record<string, any> = {},
-    config: TrackConfig = {}
-) => {
-    // 初始化埋点上报方法
-    // 默认的埋点上报
-    const { triggerTrack } = useTrack(
-        { eventName, type: TrackType.PAGE_STAY, ...customParams },
-        config
-    );
-    // 单独埋点上报
-    const { triggerTrack: triggerSingleTrack } = useTrack(
-        { eventName, type: TrackType.PAGE_STAY, ...customParams },
-        {
-            ...config,
-            enableBatch: false, // 关闭批量上报
-        }
-    );
+    config: TrackConfig = {},
+) {
+    const tracker = useOptionalTracker()
+    const page = tracker?.pageViewId
+    const defaults = tracker ? undefined : getTrackGlobalConfig().pageStayConfig
+    const enabled = config.enable !== false
+    const { timeout, minDuration, maxDuration } = { ...defaults, ...config.pageStayConfig }
+    const params = { ...customParams, eventName, type: TrackType.PAGE_STAY }
+    const latest = useCommitted({ customParams, config })
+    const { triggerTrack } = useTrack(params, config)
+    const { triggerTrack: immediate } = useTrack(params, { ...config, enableBatch: false })
 
-    // ===================== 持久化状态（不受渲染/闭包影响） =====================
-    // 当前计时片段的开始时间
-    const startTimeRef = useRef<number | null>(null);
-    // 用户最后一次活跃时间
-    const lastActiveRef = useRef<number>(Date.now());
-    // 定时检查器引用
-    const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-    // 是否正在计时中
-    const isTrackingRef = useRef(false);
-
-
-    // ===================== 副作用：监听页面状态 & 用户行为 =====================
     useEffect(() => {
-        const getLastPageStayConfig = () => {
-            // 合并配置：默认 < 全局 < 入参（优先级从低到高）
-            const globalConfig = getTrackGlobalConfig();
-            return {
-                ...DEFAULT_PAGE_STAY_CONFIG,
-                ...globalConfig.pageStayConfig,
-                ...config.pageStayConfig,
-            };
-        }
-        /**
-         * 标记用户活跃
-         * 触发条件：鼠标移动/点击/滚动/键盘/触屏
-         * 作用：刷新最后活跃时间；若已暂停则恢复计时
-         */
-        const markUserActive = () => {
-            // 用户活跃更新最后活跃时间
-            lastActiveRef.current = Date.now();
-            // 若当前未计时 + 页面可见 → 重新开始计时
-            if (!isTrackingRef.current && document.visibilityState === "visible") {
-                console.log('用户重新活跃，重新开始计时')
-                startTimeRef.current = Date.now();
-                isTrackingRef.current = true;
-            }
-        };
-
-        /**
-         * 上报最终有效停留时长
-         * isHidden：是否是页面隐藏/关闭触发，在页面隐藏/关闭时不走批量队列，直接单独上报
-         */
-        const reportValidStayTime = (isHidden = false) => {
-            if (startTimeRef.current === null) return;
-            const { minDuration, maxDuration } = getLastPageStayConfig();
-            // 上次活跃时间 - 本次计时开始时间 => 用户实际活跃时间
-            const operateTime = lastActiveRef.current - startTimeRef.current;
-            // 限制最大时长，防止异常数据
-            const finalStayTime = Math.min(operateTime, maxDuration);
-            if (finalStayTime >= minDuration) {
-                if(isHidden){
-                    triggerSingleTrack({ stayTime: finalStayTime }) // 页面隐藏/关闭，直接走单独上报
-                }else{
-                    console.log('组件卸载/用户不活跃触发默认上报逻辑')
-                    triggerTrack({ stayTime: finalStayTime }); // 组件卸载/用户不活跃，直接走正常上报逻辑（如果配置了批量上报，就走批量上报）
-                }
-            }else{ // 过滤无效时长
-                console.log('页面停留时长小于minDuration，无效的上报数据')
-            }
-            // 停止计时，下次活跃/切换进页面重新开始计时
-            isTrackingRef.current = false;
-        };
-
-        /**
-         * 页面可见性变化监听
-         * 显示 → 开始/恢复计时
-         * 隐藏 → 暂停计时/并进行上报
-         */
-        const handleVisibilityChange = () => {
-            if (document.visibilityState === "visible") {
-                console.log('页面可见，重新开始计时')
-                // 页面可见：重新开始计时
-                startTimeRef.current = Date.now();
-                lastActiveRef.current = Date.now();
-                isTrackingRef.current = true;
-            } else {
-                // 页面隐藏：立即暂停
-                console.log('页面隐藏/关闭，停止计时，触发上报')
-                reportValidStayTime(true); // 页面隐藏，走单独上报的逻辑
-            }
-        };
-
-        /**
-         * 定时检查用户活跃状态
-         * 每秒执行一次
-         * 超过配置的无操作时间 → 停止计时并上报
-         */
-        const checkActiveStatus = () => {
-            if (!isTrackingRef.current) return;
-
-            const now = Date.now();
-            const { timeout } = getLastPageStayConfig();
-            // 超过超时时间未操作 → 停止并上报
-            if (now - lastActiveRef.current >= timeout) {
-                reportValidStayTime(); // 用户不活跃上报，走正常逻辑
-            }
-        };
-
-        // ===================== 绑定事件监听 =====================
-        // 用户活跃行为事件列表
-        const activeEvents = ["mousedown", "mousemove", "keydown", "scroll", "touchstart"];
-        activeEvents.forEach(evt => window.addEventListener(evt, markUserActive));
-
-        // 页面显隐切换
-        document.addEventListener("visibilitychange", handleVisibilityChange);
-
-        // ===================== 初始化计时 =====================
-        if (document.visibilityState === "visible") {
-            startTimeRef.current = Date.now();
-            lastActiveRef.current = Date.now();
-            isTrackingRef.current = true;
-        }
-
-        // ===================== 启动活跃检查定时器 =====================
-        const { checkInterval } = getLastPageStayConfig();
-        timerRef.current = setInterval(checkActiveStatus, checkInterval);
-
-        // ===================== 清理副作用（组件卸载/页面离开） =====================
-        return () => {
-            if (timerRef.current) clearInterval(timerRef.current);
-            activeEvents.forEach(evt => window.removeEventListener(evt, markUserActive));
-            document.removeEventListener("visibilitychange", handleVisibilityChange);
-
-            reportValidStayTime(); // 组件卸载进行上报，走默认逻辑
-        };
-
-    }, [triggerTrack, triggerSingleTrack, config]);
-};
+        if (!enabled) return
+        const options = { eventName, timeout, minDuration, maxDuration }
+        if (tracker) return tracker.stay.observe({
+            ...options, params: () => latest.current.customParams,
+            get delivery() { return deliveryOptions(latest.current.config) },
+        })
+        return bindCollectors(getTrackGlobalConfig().enable !== false, collectors => collectors.stay.observe(
+            options, (stayTime, _segment, hidden) => (hidden ? immediate : triggerTrack)({ stayTime }),
+        ))
+    }, [tracker, page, enabled, eventName, timeout, minDuration, maxDuration, immediate, triggerTrack, latest])
+}

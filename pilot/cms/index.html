@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>声明式埋点试验台 · react-track-hooks</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header><div class="brand">
+    <strong><svg aria-hidden="true" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#146554"/><path d="M5 15h5l3-8 3 14 3-9 2 3h3" stroke="#fff" fill="none" stroke-width="2" stroke-linejoin="round"/></svg>react-track-hooks</strong>
+    <span>CMS 示例</span><small>仅本地记录</small>
+  </div></header>
+  <main>
+    <div class="heading">
+      <div><h1>声明式埋点试验台</h1><p>切换采集方式，查看同一个 HTML 节点上的点击与曝光。</p></div>
+      <fieldset aria-label="采集方式">
+        <label><input type="radio" name="mode" value="off"><span>关闭</span></label>
+        <label><input type="radio" name="mode" value="click"><span>仅点击</span></label>
+        <label><input type="radio" name="mode" value="both" checked><span>点击与曝光</span></label>
+      </fieldset>
+    </div>
+    <div class="grid">
+      <section>
+        <div class="panel-head"><h2>推荐卡片</h2><span class="meta" id="identity"></span></div>
+        <div id="cms">
+          <article data-track-exposure="card_exposure" data-track-id="A" data-track-position="1"
+                   data-track-scope="page" data-track-key="recommend/A" data-track-duration="1000" data-track-threshold="0.5">
+            <svg class="scene" viewBox="0 0 480 170" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="#fff3cd"/></linearGradient>
+                <path id="pine" d="M0 0l-7 15h4l-8 12h6l-9 12h12v6h4v-6h12L5 27h6L3 15h4z"/>
+              </defs>
+              <rect width="480" height="170" fill="url(#sky)"/>
+              <circle cx="346" cy="52" r="29" fill="#fff3c8"/>
+              <path d="M0 97L65 61l29 12 84-54 88 73 28-17 47 27 52-29 39 13 48-27v111H0z" fill="var(--far)"/>
+              <path d="M125 53l53-34 49 40-34-16-9 10-16-14z" fill="#fff6de"/>
+              <path d="M0 76q60 1 135 26t149 6q82-31 196-18v80H0" fill="var(--near)"/>
+              <path d="M80 109h330q-27 20-138 33l-73 28H70z" fill="#c4e3da"/>
+              <path d="M0 89q82 16 125 37t146 44H0 M480 96q-59 19-114 30t-113 44h227" fill="var(--front)"/>
+              <g fill="var(--front)"><use href="#pine" x="34" y="56"/><use href="#pine" x="62" y="68"/><use href="#pine" x="435" y="68"/><use href="#pine" x="408" y="78"/></g>
+              <path d="M280 44q7-3 11 4 2-6 10-7m-2-14q5-2 8 3 1-4 7-5" stroke="#385c59" stroke-width="1.6" fill="none"/>
+            </svg>
+            <div class="card-body">
+              <div><small>周末旅行</small><h3 id="name">山谷徒步指南</h3></div>
+              <button type="button" aria-controls="route" aria-expanded="false" data-track-click="card_click" data-track-id="A" data-track-position="1"><span id="label">查看路线</span> <span id="arrow">↗</span></button>
+            </div>
+            <p id="route" hidden></p>
+          </article>
+        </div>
+        <div class="buttons">
+          <button id="swap">换一张卡片</button>
+          <button id="position">更新位置</button>
+          <button id="remove">移除卡片</button>
+        </div>
+        <p id="tip"></p>
+      </section>
+      <section class="log">
+        <div class="panel-head"><h2>事件记录 <output id="count">0</output></h2><button id="clear">清空记录</button></div>
+        <div id="events" aria-live="polite"></div>
+        <p id="empty">等待事件。点击卡片按钮，或保持卡片可见 1 秒。</p>
+      </section>
+    </div>
+    <footer><span id="visit"></span><button id="next">模拟新一次访问</button></footer>
+  </main>
+  <script type="module" src="./demo.ts"></script>
+</body>
+</html>

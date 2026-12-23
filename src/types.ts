@@ -32,7 +32,9 @@ export interface TrackGlobalConfig {
     // 批量上报配置
     batchConfig?: {
         batchSize: number, // 队列容量上限
-        batchInterval: number, // 触发上报间隔
+        batchInterval: number, // 末次入队后的等待时间
+        maxWait?: number, // 首条入队后的最长等待时间（毫秒）
+        maxBytes?: number, // 单个批量 JSON 请求体的 UTF-8 字节上限
     }
     // 曝光埋点配置
     exposureConfig?: {
@@ -44,7 +46,8 @@ export interface TrackGlobalConfig {
         timeout?: number; // 多少时间不操作，就暂停计时，并进行埋点上报
         minDuration?: number; // 最短有效时间
         maxDuration?: number; // 最长单次计时（防止数据异常）
-        checkInterval?: number; // 多长时间检查一次用户无操作时间
+        /** @deprecated 兼容旧配置，采集器按 timeout 判断无操作截止时间。 */
+        checkInterval?: number;
     }
 }
 
@@ -57,6 +60,8 @@ export type TrackGlobalConfigInput = Omit<Partial<TrackGlobalConfig>, 'retryConf
 
 // TrackConfig 继承并扩展全局配置，支持单个 Hook 覆盖
 export type TrackConfig = TrackGlobalConfigInput & {
+    exposureDuration?: number; // 连续前台可见毫秒数，默认 0
+    exposureKey?: string; // 同一节点切换业务对象时重置计时和首次曝光标记
     exposureOnce?: boolean; // 曝光埋点仅生效一次
     exposureThreshold?: number; // 曝光埋点的阈值
 }

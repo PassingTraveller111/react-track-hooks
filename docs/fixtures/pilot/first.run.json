@@ -1,0 +1,45 @@
+{
+  "runId": "current-2026-12-23T08-05-16.446Z",
+  "commit": "8f75e7eb21ffc2f3a65838c510412d009092b278",
+  "dirty": true,
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "platform": "darwin",
+  "arch": "arm64",
+  "checks": {
+    "npm run typecheck": 0,
+    "npm test -- src/__tests__ --silent": 0,
+    "npm run build": 0,
+    "npm test -- pilot --silent": 0
+  },
+  "sourceSHA256": "ac7532e3ee1b3c579392b63b207456f1bcacdaf33dbd85b7e1b73726515da5e8",
+  "pilotSHA256": "82fd794ac893f2b664290f9c1140c649c5770dfec92954f0414dd5c99add98e2",
+  "version": "1.0.8",
+  "lockVersion": "1.0.8",
+  "lockSHA256": "18bb41e5432dd4a3796991a545c2e1e75657d7c789694996e30536879d650123",
+  "vitest": "4.1.10",
+  "react": "18.2.0",
+  "jsdom": "29.1.1",
+  "esm": {
+    "bytes": 41866,
+    "gzip9": 11491
+  },
+  "manual": {
+    "expected": 10,
+    "captured": 10,
+    "attempts": 10,
+    "requests": 9,
+    "received": 9,
+    "written": 9,
+    "differences": 1
+  },
+  "hooks": {
+    "expected": 10,
+    "captured": 14,
+    "attempts": 15,
+    "requests": 14,
+    "received": 14,
+    "written": 14,
+    "differences": 8
+  }
+}

@@ -1,0 +1,2 @@
+caseId,kind,id,field,expected,actual
+"T2-offline","missing","[""T2-offline"",""visit-42"",""trial_click"",""trial"",1]","","",""

@@ -1,0 +1,263 @@
+{
+  "captured": [
+    {
+      "caseId": "C1",
+      "event": {
+        "eventName": "trial_click",
+        "clientX": 0,
+        "clientY": 0,
+        "buttonId": "trial",
+        "position": "hero",
+        "action": 1,
+        "type": "click",
+        "timestamp": 10,
+        "pageViewId": "visit-42"
+      }
+    },
+    {
+      "caseId": "C1",
+      "event": {
+        "eventName": "trial_click",
+        "clientX": 0,
+        "clientY": 0,
+        "buttonId": "trial",
+        "position": "hero",
+        "action": 2,
+        "type": "click",
+        "timestamp": 30,
+        "pageViewId": "visit-42"
+      }
+    },
+    {
+      "caseId": "C1",
+      "event": {
+        "eventName": "trial_success",
+        "requestId": "req-2",
+        "result": "ok",
+        "timestamp": 40,
+        "pageViewId": "visit-42"
+      }
+    },
+    {
+      "caseId": "E1-1000",
+      "event": {
+        "eventName": "card_exposure",
+        "cardId": "A",
+        "position": 1,
+        "exposureKey": "recommend/A",
+        "type": "exposure",
+        "intersectionRatio": 0.5,
+        "visibleDuration": 1000,
+        "timestamp": 1000,
+        "pageViewId": "visit-42"
+      }
+    },
+    {
+      "caseId": "E2",
+      "event": {
+        "eventName": "card_exposure",
+        "cardId": "A",
+        "position": 1,
+        "exposureKey": "recommend/A",
+        "type": "exposure",
+        "intersectionRatio": 0.7,
+        "visibleDuration": 1000,
+        "timestamp": 3000,
+        "pageViewId": "visit-42"
+      }
+    },
+    {
+      "caseId": "E3",
+      "event": {
+        "eventName": "card_exposure",
+        "cardId": "B",
+        "position": 1,
+        "exposureKey": "recommend/B",
+        "type": "exposure",
+        "intersectionRatio": 0.6,
+        "visibleDuration": 1000,
+        "timestamp": 1600,
+        "pageViewId": "visit-42"
+      }
+    },
+    {
+      "caseId": "S1",
+      "event": {
+        "eventName": "page_stay",
+        "type": "page_stay",
+        "stayTime": 3000,
+        "segment": 1,
+        "timestamp": 3000,
+        "pageViewId": "visit-42"
+      }
+    }
+  ],
+  "handoffs": [
+    {
+      "caseId": "C1",
+      "destination": "sdk.track",
+      "event": {
+        "eventName": "trial_click",
+        "pageViewId": "visit-42",
+        "buttonId": "trial",
+        "action": 1,
+        "position": "hero",
+        "timestamp": 10
+      }
+    },
+    {
+      "caseId": "C1",
+      "destination": "sdk.track",
+      "event": {
+        "eventName": "trial_click",
+        "pageViewId": "visit-42",
+        "buttonId": "trial",
+        "action": 2,
+        "position": "hero",
+        "timestamp": 30
+      }
+    },
+    {
+      "caseId": "C1",
+      "destination": "sdk.track",
+      "event": {
+        "eventName": "trial_success",
+        "pageViewId": "visit-42",
+        "requestId": "req-2",
+        "result": "ok",
+        "timestamp": 40
+      }
+    },
+    {
+      "caseId": "E1-1000",
+      "destination": "sdk.track",
+      "event": {
+        "eventName": "card_exposure",
+        "pageViewId": "visit-42",
+        "cardId": "A",
+        "position": 1,
+        "exposureKey": "recommend/A",
+        "timestamp": 1000
+      }
+    },
+    {
+      "caseId": "E2",
+      "destination": "sdk.track",
+      "event": {
+        "eventName": "card_exposure",
+        "pageViewId": "visit-42",
+        "cardId": "A",
+        "position": 1,
+        "exposureKey": "recommend/A",
+        "timestamp": 3000
+      }
+    },
+    {
+      "caseId": "E3",
+      "destination": "sdk.track",
+      "event": {
+        "eventName": "card_exposure",
+        "pageViewId": "visit-42",
+        "cardId": "B",
+        "position": 1,
+        "exposureKey": "recommend/B",
+        "timestamp": 1600
+      }
+    },
+    {
+      "caseId": "S1",
+      "destination": "sdk.track",
+      "event": {
+        "eventName": "page_stay",
+        "pageViewId": "visit-42",
+        "segment": 1,
+        "stayTime": 3000,
+        "timestamp": 3000
+      }
+    }
+  ],
+  "expected": [
+    {
+      "caseId": "C1",
+      "destination": "sdk.track",
+      "event": {
+        "pageViewId": "visit-42",
+        "timestamp": 10,
+        "eventName": "trial_click",
+        "buttonId": "trial",
+        "position": "hero",
+        "action": 1
+      }
+    },
+    {
+      "caseId": "C1",
+      "destination": "sdk.track",
+      "event": {
+        "pageViewId": "visit-42",
+        "timestamp": 30,
+        "eventName": "trial_click",
+        "buttonId": "trial",
+        "position": "hero",
+        "action": 2
+      }
+    },
+    {
+      "caseId": "C1",
+      "destination": "sdk.track",
+      "event": {
+        "pageViewId": "visit-42",
+        "timestamp": 40,
+        "eventName": "trial_success",
+        "requestId": "req-2",
+        "result": "ok"
+      }
+    },
+    {
+      "caseId": "E1-1000",
+      "destination": "sdk.track",
+      "event": {
+        "pageViewId": "visit-42",
+        "timestamp": 1000,
+        "eventName": "card_exposure",
+        "cardId": "A",
+        "position": 1,
+        "exposureKey": "recommend/A"
+      }
+    },
+    {
+      "caseId": "E2",
+      "destination": "sdk.track",
+      "event": {
+        "pageViewId": "visit-42",
+        "timestamp": 3000,
+        "eventName": "card_exposure",
+        "cardId": "A",
+        "position": 1,
+        "exposureKey": "recommend/A"
+      }
+    },
+    {
+      "caseId": "E3",
+      "destination": "sdk.track",
+      "event": {
+        "pageViewId": "visit-42",
+        "timestamp": 1600,
+        "eventName": "card_exposure",
+        "cardId": "B",
+        "position": 1,
+        "exposureKey": "recommend/B"
+      }
+    },
+    {
+      "caseId": "S1",
+      "destination": "sdk.track",
+      "event": {
+        "pageViewId": "visit-42",
+        "timestamp": 3000,
+        "eventName": "page_stay",
+        "segment": 1,
+        "stayTime": 3000
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 // 全局配置（默认值），并提供修改全局配置的方法
-import { TrackGlobalConfig, TrackGlobalConfigInput } from "../types";
+import { TrackGlobalConfig, TrackGlobalConfigInput } from '../types';
+import { setCollectorsEnabled } from '../compat/collectors';
+import { createDefaultDelivery } from '../compat/defaultDelivery';
 
 // 定义默认配置（私有，不对外暴露）
 const DEFAULT_TRACK_CONFIG: TrackGlobalConfig = {
@@ -8,7 +10,7 @@ const DEFAULT_TRACK_CONFIG: TrackGlobalConfig = {
     enable: true,
     enableBatch: true,
     retryConfig: {
-    maxRetryTimes: 3,
+        maxRetryTimes: 3,
         initialDelay: 1000,
         delayMultiplier: 2
     },
@@ -24,12 +26,17 @@ const DEFAULT_TRACK_CONFIG: TrackGlobalConfig = {
         timeout: 30 * 60 * 1000, // 30分钟无操作超时
         minDuration: 2000,       // 最小有效时长2秒（低于则丢弃）
         maxDuration: 60 * 60 * 1000, // 最大单次时长60分钟（防止异常数据）
-        checkInterval: 1000,     // 每秒检查一次活跃状态
+        checkInterval: 1000,     // 保留旧配置值，采集器按无操作截止时间检查
     }
 };
 
 // 私有全局配置（仅内部可直接访问）
 let _GLOBAL_TRACK_CONFIG: TrackGlobalConfig = { ...DEFAULT_TRACK_CONFIG };
+
+let defaultDelivery: ReturnType<typeof createDefaultDelivery> | undefined;
+export function getDefaultDelivery() {
+    return defaultDelivery ??= createDefaultDelivery(() => _GLOBAL_TRACK_CONFIG);
+}
 
 /**
  * 设置全局埋点配置（对外暴露的核心API）
@@ -66,7 +73,8 @@ export const setTrackGlobalConfig = (config: TrackGlobalConfigInput): Readonly<T
         },
     };
 
-    console.debug('全局埋点配置已更新：', _GLOBAL_TRACK_CONFIG);
+    defaultDelivery?.setEnabled(_GLOBAL_TRACK_CONFIG.enable !== false);
+    setCollectorsEnabled(_GLOBAL_TRACK_CONFIG.enable !== false);
     return getTrackGlobalConfig();
 };
 
@@ -85,14 +93,8 @@ export const getTrackGlobalConfig = (): Readonly<TrackGlobalConfig> => {
  */
 export const resetTrackGlobalConfig = (): Readonly<TrackGlobalConfig> => {
     _GLOBAL_TRACK_CONFIG = { ...DEFAULT_TRACK_CONFIG };
-    console.debug('全局埋点配置已重置为默认值');
+    void defaultDelivery?.destroy();
+    defaultDelivery = undefined;
+    setCollectorsEnabled(true);
     return getTrackGlobalConfig();
-};
-
-/**
- * （内部工具函数）获取可修改的原始配置（仅内部核心逻辑使用）
- * 注意：此函数仅暴露给 track 模块内部，不对外导出！
- */
-export const _getRawGlobalConfig = (): TrackGlobalConfig => {
-    return _GLOBAL_TRACK_CONFIG;
 };

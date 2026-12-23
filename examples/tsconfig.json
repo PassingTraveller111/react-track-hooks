@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022", "moduleResolution": "Bundler", "noEmit": true,
+    "types": ["vite/client"],
+    "paths": {
+      "react-track-hooks": ["../src/index.ts"],
+      "react-track-hooks/*": ["../src/*"]
+    }
+  },
+  "include": ["react", "html", "shared"]
+}

@@ -1,0 +1,47 @@
+{
+  "unit": "elapsed time between local coding checkpoints, not developer hours",
+  "rows": [
+    {
+      "stage": "initial",
+      "group": "G1",
+      "start": "2026-12-23T08:43:00.564Z",
+      "end": "2026-12-23T08:43:07.660Z",
+      "elapsedMs": 7096
+    },
+    {
+      "stage": "initial",
+      "group": "G2",
+      "start": "2026-12-23T08:43:07.660Z",
+      "end": "2026-12-23T08:43:15.790Z",
+      "elapsedMs": 8130
+    },
+    {
+      "stage": "initial",
+      "group": "G3",
+      "start": "2026-12-23T08:43:15.790Z",
+      "end": "2026-12-23T08:43:22.535Z",
+      "elapsedMs": 6745
+    },
+    {
+      "stage": "revised",
+      "group": "G1",
+      "start": "2026-12-23T08:43:22.535Z",
+      "end": "2026-12-23T08:43:33.001Z",
+      "elapsedMs": 10466
+    },
+    {
+      "stage": "revised",
+      "group": "G2",
+      "start": "2026-12-23T08:43:33.001Z",
+      "end": "2026-12-23T08:43:44.385Z",
+      "elapsedMs": 11384
+    },
+    {
+      "stage": "revised",
+      "group": "G3",
+      "start": "2026-12-23T08:43:44.385Z",
+      "end": "2026-12-23T08:43:53.954Z",
+      "elapsedMs": 9569
+    }
+  ]
+}

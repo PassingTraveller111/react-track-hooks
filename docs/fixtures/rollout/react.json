@@ -1,0 +1,745 @@
+{
+  "baseline": "8f75e7eb21ffc2f3a65838c510412d009092b278",
+  "screen": "c062bd5df9f96dc45861b2c5f875c56ea163a142",
+  "sdk": "1.29.1",
+  "transport": {
+    "send_type": "ajax",
+    "batch_send": false,
+    "autoTrack": false,
+    "project": "pilot",
+    "plugin": [
+      "G1",
+      "G2"
+    ]
+  },
+  "comparisons": [
+    {
+      "group": "G1",
+      "task": "initial",
+      "started": 1798021659671,
+      "mountMs": 2.299999952316284,
+      "updateMs": 0,
+      "updated": 0,
+      "reused": false,
+      "pluginBindings": 0,
+      "captured": null,
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 14,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 16,
+          "buttonId": 0
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1012,
+          "cardId": "A"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1014,
+          "cardId": "B"
+        }
+      ]
+    },
+    {
+      "group": "G1",
+      "task": "position",
+      "started": 1798021661179,
+      "mountMs": 1.5999999046325684,
+      "updateMs": 0.40000009536743164,
+      "updated": 1798021661781,
+      "reused": true,
+      "pluginBindings": 0,
+      "captured": null,
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 12,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 14,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "at": 14,
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1009,
+          "cardId": "A",
+          "position": 2,
+          "exposureKey": "A"
+        }
+      ]
+    },
+    {
+      "group": "G1",
+      "task": "swap",
+      "started": 1798021662708,
+      "mountMs": 1.8000001907348633,
+      "updateMs": 1.5,
+      "updated": 1798021663310,
+      "reused": true,
+      "pluginBindings": 0,
+      "captured": null,
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 15,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 17,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "at": 18,
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1607,
+          "cardId": "B",
+          "position": 2,
+          "exposureKey": "B"
+        }
+      ]
+    },
+    {
+      "group": "G2",
+      "task": "initial",
+      "started": 1798021664847,
+      "mountMs": 1.8000001907348633,
+      "updateMs": 0,
+      "updated": 0,
+      "reused": false,
+      "pluginBindings": 0,
+      "captured": null,
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 19,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 21,
+          "buttonId": 0
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1013,
+          "cardId": "A"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1018,
+          "cardId": "B"
+        }
+      ]
+    },
+    {
+      "group": "G2",
+      "task": "position",
+      "started": 1798021666383,
+      "mountMs": 1.7999999523162842,
+      "updateMs": 1.2000000476837158,
+      "updated": 1798021666985,
+      "reused": true,
+      "pluginBindings": 0,
+      "captured": null,
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 21,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 23,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "at": 23,
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1015,
+          "cardId": "A",
+          "position": 2,
+          "exposureKey": "A"
+        }
+      ]
+    },
+    {
+      "group": "G2",
+      "task": "swap",
+      "started": 1798021667886,
+      "mountMs": 1.8999998569488525,
+      "updateMs": 0.7000000476837158,
+      "updated": 1798021668488,
+      "reused": true,
+      "pluginBindings": 0,
+      "captured": null,
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 14,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 16,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "at": 16,
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1606,
+          "cardId": "B",
+          "position": 2,
+          "exposureKey": "B"
+        }
+      ]
+    },
+    {
+      "group": "G3",
+      "task": "initial",
+      "started": 1798021669997,
+      "mountMs": 2.0999999046325684,
+      "updateMs": 0,
+      "updated": 0,
+      "reused": false,
+      "pluginBindings": null,
+      "captured": [
+        {
+          "eventName": "trial_click",
+          "clientX": 0,
+          "clientY": 0,
+          "buttonId": 0,
+          "type": "click",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_click",
+          "clientX": 0,
+          "clientY": 0,
+          "buttonId": 0,
+          "type": "click",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "cardId": "A",
+          "type": "exposure",
+          "exposureKey": "A",
+          "intersectionRatio": 1,
+          "visibleDuration": 1002,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "cardId": "B",
+          "type": "exposure",
+          "exposureKey": "B",
+          "intersectionRatio": 1,
+          "visibleDuration": 1002,
+          "pageViewId": "comparison"
+        }
+      ],
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 45,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_click",
+          "at": 46,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1037,
+          "cardId": "A",
+          "exposureKey": "A",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1037,
+          "cardId": "B",
+          "exposureKey": "B",
+          "pageViewId": "comparison"
+        }
+      ]
+    },
+    {
+      "group": "G3",
+      "task": "position",
+      "started": 1798021671579,
+      "mountMs": 1.7999999523162842,
+      "updateMs": 1.5,
+      "updated": 1798021672181,
+      "reused": true,
+      "pluginBindings": null,
+      "captured": [
+        {
+          "eventName": "trial_click",
+          "clientX": 0,
+          "clientY": 0,
+          "buttonId": 0,
+          "type": "click",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_click",
+          "clientX": 0,
+          "clientY": 0,
+          "buttonId": 0,
+          "type": "click",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_success",
+          "requestId": "req-2",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "cardId": "A",
+          "position": 2,
+          "type": "exposure",
+          "exposureKey": "A",
+          "intersectionRatio": 1,
+          "visibleDuration": 1001,
+          "pageViewId": "comparison"
+        }
+      ],
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 12,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_click",
+          "at": 13,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_success",
+          "at": 13,
+          "requestId": "req-2",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1010,
+          "cardId": "A",
+          "position": 2,
+          "exposureKey": "A",
+          "pageViewId": "comparison"
+        }
+      ]
+    },
+    {
+      "group": "G3",
+      "task": "swap",
+      "started": 1798021673063,
+      "mountMs": 1.7999999523162842,
+      "updateMs": 3.299999952316284,
+      "updated": 1798021673666,
+      "reused": true,
+      "pluginBindings": null,
+      "captured": [
+        {
+          "eventName": "trial_click",
+          "clientX": 0,
+          "clientY": 0,
+          "buttonId": 0,
+          "type": "click",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_click",
+          "clientX": 0,
+          "clientY": 0,
+          "buttonId": 0,
+          "type": "click",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_success",
+          "requestId": "req-2",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "cardId": "B",
+          "position": 2,
+          "type": "exposure",
+          "exposureKey": "B",
+          "intersectionRatio": 1,
+          "visibleDuration": 1001,
+          "pageViewId": "comparison"
+        }
+      ],
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 11,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_click",
+          "at": 12,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_success",
+          "at": 12,
+          "requestId": "req-2",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1608,
+          "cardId": "B",
+          "position": 2,
+          "exposureKey": "B",
+          "pageViewId": "comparison"
+        }
+      ]
+    },
+    {
+      "group": "G4",
+      "task": "initial",
+      "started": 1798021675173,
+      "mountMs": 2,
+      "updateMs": 0,
+      "updated": 0,
+      "reused": false,
+      "pluginBindings": null,
+      "captured": [
+        {
+          "eventName": "trial_click",
+          "pageViewId": "comparison",
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "pageViewId": "comparison",
+          "buttonId": 0
+        },
+        {
+          "eventName": "card_exposure",
+          "pageViewId": "comparison",
+          "cardId": "A",
+          "exposureKey": "A"
+        },
+        {
+          "eventName": "card_exposure",
+          "pageViewId": "comparison",
+          "cardId": "B",
+          "exposureKey": "B"
+        }
+      ],
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 11,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_click",
+          "at": 13,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1008,
+          "cardId": "A",
+          "exposureKey": "A",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1010,
+          "cardId": "B",
+          "exposureKey": "B",
+          "pageViewId": "comparison"
+        }
+      ]
+    },
+    {
+      "group": "G4",
+      "task": "position",
+      "started": 1798021676671,
+      "mountMs": 1.7999999523162842,
+      "updateMs": 0.9000000953674316,
+      "updated": 1798021677274,
+      "reused": true,
+      "pluginBindings": null,
+      "captured": [
+        {
+          "eventName": "trial_click",
+          "pageViewId": "comparison",
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "pageViewId": "comparison",
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "pageViewId": "comparison",
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "pageViewId": "comparison",
+          "cardId": "A",
+          "position": 2,
+          "exposureKey": "A"
+        }
+      ],
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 11,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_click",
+          "at": 13,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_success",
+          "at": 13,
+          "requestId": "req-2",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1009,
+          "cardId": "A",
+          "position": 2,
+          "exposureKey": "A",
+          "pageViewId": "comparison"
+        }
+      ]
+    },
+    {
+      "group": "G4",
+      "task": "swap",
+      "started": 1798021678174,
+      "mountMs": 1.9000000953674316,
+      "updateMs": 1,
+      "updated": 1798021678776,
+      "reused": true,
+      "pluginBindings": null,
+      "captured": [
+        {
+          "eventName": "trial_click",
+          "pageViewId": "comparison",
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "pageViewId": "comparison",
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "pageViewId": "comparison",
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "pageViewId": "comparison",
+          "cardId": "B",
+          "position": 2,
+          "exposureKey": "B"
+        }
+      ],
+      "diagnostics": [],
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 12,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_click",
+          "at": 14,
+          "buttonId": 0,
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "trial_success",
+          "at": 14,
+          "requestId": "req-2",
+          "pageViewId": "comparison"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1605,
+          "cardId": "B",
+          "position": 2,
+          "exposureKey": "B",
+          "pageViewId": "comparison"
+        }
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "group": "G1",
+      "initialRatio": 0.49,
+      "lowRatio": 0,
+      "firstVisit": 1,
+      "remounted": 1,
+      "afterResumeMs": [
+        1004,
+        3599
+      ],
+      "stay": [
+        2169
+      ],
+      "active": 0,
+      "pluginBindings": 0
+    },
+    {
+      "group": "G2",
+      "initialRatio": 0.49,
+      "lowRatio": 0,
+      "firstVisit": 1,
+      "remounted": 1,
+      "afterResumeMs": [
+        1004,
+        3593
+      ],
+      "stay": [
+        2169
+      ],
+      "active": 0,
+      "pluginBindings": 0
+    },
+    {
+      "group": "G3",
+      "initialRatio": 0.49,
+      "lowRatio": 0,
+      "firstVisit": 1,
+      "remounted": 1,
+      "afterResumeMs": [
+        1001,
+        3604
+      ],
+      "stay": [
+        2172
+      ],
+      "active": 0,
+      "pluginBindings": null
+    },
+    {
+      "group": "G4",
+      "initialRatio": 0.49,
+      "lowRatio": 0,
+      "firstVisit": 1,
+      "remounted": 1,
+      "afterResumeMs": [
+        1003,
+        3599
+      ],
+      "stay": [
+        2166
+      ],
+      "active": 0,
+      "pluginBindings": null
+    }
+  ],
+  "browser": "Chrome/159.0.8154.113",
+  "foregroundMs": 1002,
+  "rollback": {
+    "trial_click": [
+      "/track",
+      "/legacy",
+      "/track",
+      "/legacy",
+      "/track"
+    ],
+    "trial_success": [
+      "/track",
+      "/track",
+      "/legacy",
+      "/legacy",
+      "/track"
+    ],
+    "card_exposure": [
+      "/track",
+      "/legacy"
+    ],
+    "page_stay": [
+      "/track",
+      "/legacy"
+    ]
+  },
+  "exposureKeys": [
+    "recommend/A",
+    "recommend/B"
+  ]
+}

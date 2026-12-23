@@ -1,0 +1,10 @@
+{"caseId":"C1","at":10,"destination":"/track","body":{"pageViewId":"visit-42","eventName":"trial_click","buttonId":"trial","position":"hero","action":1,"timestamp":10,"url":"http://localhost:3000/pilot"},"offline":false}
+{"caseId":"C1","at":30,"destination":"/track","body":{"pageViewId":"visit-42","eventName":"trial_click","buttonId":"trial","position":"hero","action":2,"timestamp":30,"url":"http://localhost:3000/pilot"},"offline":false}
+{"caseId":"C1","at":40,"destination":"/track","body":{"pageViewId":"visit-42","eventName":"trial_success","requestId":"req-2","result":"ok","timestamp":40,"url":"http://localhost:3000/pilot"},"offline":false}
+{"caseId":"E1-1000","at":1000,"destination":"/track","body":{"pageViewId":"visit-42","eventName":"card_exposure","cardId":"A","position":1,"exposureKey":"recommend/A","timestamp":1000,"url":"http://localhost:3000/pilot"},"offline":false}
+{"caseId":"E2","at":3000,"destination":"/track","body":{"pageViewId":"visit-42","eventName":"card_exposure","cardId":"A","position":1,"exposureKey":"recommend/A","timestamp":3000,"url":"http://localhost:3000/pilot"},"offline":false}
+{"caseId":"E3","at":1600,"destination":"/track","body":{"pageViewId":"visit-42","eventName":"card_exposure","cardId":"B","position":1,"exposureKey":"recommend/B","timestamp":1600,"url":"http://localhost:3000/pilot"},"offline":false}
+{"caseId":"S1","at":3000,"destination":"/track","body":{"pageViewId":"visit-42","eventName":"page_stay","segment":1,"stayTime":3000,"timestamp":3000,"url":"http://localhost:3000/pilot"},"offline":false}
+{"caseId":"T1","at":0,"destination":"/a","body":{"pageViewId":"visit-42","eventName":"A","type":"custom","sourceId":"A","timestamp":0,"url":"http://localhost:3000/pilot"},"offline":false}
+{"caseId":"T1","at":20,"destination":"/b","body":{"pageViewId":"visit-42","eventName":"B","type":"custom","sourceId":"B","timestamp":20,"url":"http://localhost:3000/pilot"},"offline":false}
+{"caseId":"T2-offline","at":10,"destination":"/track","body":{"pageViewId":"visit-42","eventName":"trial_click","buttonId":"trial","position":"hero","action":1,"timestamp":10,"url":"http://localhost:3000/pilot"},"offline":true}

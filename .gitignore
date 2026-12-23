@@ -2,3 +2,7 @@
 node_modules
 .npmrc
 dist
+.pilot/
+examples/next/.next/
+examples/next/next-env.d.ts
+examples/screenshots/

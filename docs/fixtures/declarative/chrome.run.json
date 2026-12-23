@@ -1,0 +1,240 @@
+{
+  "browser": "Chrome/159.0.8154.113",
+  "demo": {
+    "events": [
+      {
+        "eventName": "card_exposure",
+        "id": "A",
+        "position": "1",
+        "type": "exposure",
+        "exposureKey": "recommend/A",
+        "intersectionRatio": 1,
+        "visibleDuration": 1001,
+        "pageViewId": "visit-1"
+      },
+      {
+        "eventName": "card_click",
+        "clientX": 590,
+        "clientY": 513,
+        "id": "A",
+        "position": "1",
+        "type": "click",
+        "pageViewId": "visit-1"
+      },
+      {
+        "eventName": "card_click",
+        "clientX": 590,
+        "clientY": 513,
+        "id": "B",
+        "position": "1",
+        "type": "click",
+        "pageViewId": "visit-1"
+      },
+      {
+        "eventName": "card_exposure",
+        "id": "B",
+        "position": "2",
+        "type": "exposure",
+        "exposureKey": "recommend/B",
+        "intersectionRatio": 1,
+        "visibleDuration": 1000,
+        "pageViewId": "visit-1"
+      },
+      {
+        "eventName": "card_exposure",
+        "id": "A",
+        "position": "2",
+        "type": "exposure",
+        "exposureKey": "recommend/A",
+        "intersectionRatio": 1,
+        "visibleDuration": 1000,
+        "pageViewId": "visit-2"
+      }
+    ],
+    "networkRequests": 0
+  },
+  "warmups": 2,
+  "rounds": 10,
+  "reuse": 20,
+  "gzip9": 2472,
+  "sizes": {
+    "100": {
+      "off": {
+        "medianMs": 0.153,
+        "p95Ms": 0.265,
+        "peak": {
+          "listeners": 0,
+          "mutations": 0,
+          "observers": 0,
+          "targets": 0
+        },
+        "scans": 0,
+        "after": {
+          "listeners": 0,
+          "mutations": 0,
+          "observers": 0,
+          "targets": 0
+        },
+        "taskMs": [
+          0.215,
+          0.16,
+          0.188,
+          0.148,
+          0.126,
+          0.152,
+          0.155,
+          0.126,
+          0.126,
+          0.265
+        ]
+      },
+      "click": {
+        "medianMs": 0.166,
+        "p95Ms": 0.285,
+        "peak": {
+          "listeners": 1,
+          "mutations": 0,
+          "observers": 0,
+          "targets": 0
+        },
+        "scans": 0,
+        "after": {
+          "listeners": 0,
+          "mutations": 0,
+          "observers": 0,
+          "targets": 0
+        },
+        "taskMs": [
+          0.285,
+          0.168,
+          0.229,
+          0.164,
+          0.222,
+          0.162,
+          0.135,
+          0.169,
+          0.12,
+          0.132
+        ]
+      },
+      "both": {
+        "medianMs": 0.477,
+        "p95Ms": 1.038,
+        "peak": {
+          "listeners": 1,
+          "mutations": 1,
+          "observers": 1,
+          "targets": 100
+        },
+        "scans": 1,
+        "after": {
+          "listeners": 0,
+          "mutations": 0,
+          "observers": 0,
+          "targets": 0
+        },
+        "taskMs": [
+          0.857,
+          1.038,
+          0.533,
+          0.542,
+          0.42,
+          0.747,
+          0.365,
+          0.337,
+          0.344,
+          0.312
+        ]
+      }
+    },
+    "1000": {
+      "off": {
+        "medianMs": 0.764,
+        "p95Ms": 0.899,
+        "peak": {
+          "listeners": 0,
+          "mutations": 0,
+          "observers": 0,
+          "targets": 0
+        },
+        "scans": 0,
+        "after": {
+          "listeners": 0,
+          "mutations": 0,
+          "observers": 0,
+          "targets": 0
+        },
+        "taskMs": [
+          0.709,
+          0.703,
+          0.8,
+          0.764,
+          0.765,
+          0.736,
+          0.87,
+          0.899,
+          0.775,
+          0.744
+        ]
+      },
+      "click": {
+        "medianMs": 0.815,
+        "p95Ms": 0.875,
+        "peak": {
+          "listeners": 1,
+          "mutations": 0,
+          "observers": 0,
+          "targets": 0
+        },
+        "scans": 0,
+        "after": {
+          "listeners": 0,
+          "mutations": 0,
+          "observers": 0,
+          "targets": 0
+        },
+        "taskMs": [
+          0.747,
+          0.78,
+          0.871,
+          0.832,
+          0.861,
+          0.868,
+          0.875,
+          0.776,
+          0.715,
+          0.798
+        ]
+      },
+      "both": {
+        "medianMs": 2.425,
+        "p95Ms": 2.69,
+        "peak": {
+          "listeners": 1,
+          "mutations": 1,
+          "observers": 1,
+          "targets": 1000
+        },
+        "scans": 1,
+        "after": {
+          "listeners": 0,
+          "mutations": 0,
+          "observers": 0,
+          "targets": 0
+        },
+        "taskMs": [
+          2.421,
+          2.69,
+          2.551,
+          2.378,
+          2.428,
+          2.633,
+          2.084,
+          2.227,
+          2.601,
+          2.151
+        ]
+      }
+    }
+  }
+}

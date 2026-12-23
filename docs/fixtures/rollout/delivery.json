@@ -1,0 +1,2628 @@
+{
+  "baseline": "8f75e7eb21ffc2f3a65838c510412d009092b278",
+  "node": "v22.23.5",
+  "sdk": "1.29.1",
+  "bundleSHA256": "e55c6ba7dc16108e28c985a7f12faa88ad7f6f0423a54b2bf5c76d396e411fc1",
+  "settings": {
+    "seed": 42,
+    "epoch": 1767225600000,
+    "latencyMs": 10,
+    "retryMs": 30000,
+    "networkRestoreMs": 10000,
+    "batchConfig": {
+      "batchSize": 10,
+      "batchInterval": 5000,
+      "maxWait": 5000
+    },
+    "warmups": 2,
+    "repeats": 10,
+    "windowMs": 60000,
+    "finalMs": 300000
+  },
+  "loads": {
+    "regular": [
+      1000,
+      50
+    ],
+    "burst": [
+      1000,
+      1
+    ],
+    "sparse": [
+      8,
+      4000
+    ],
+    "offline": [
+      50,
+      50
+    ],
+    "unavailable": [
+      50,
+      50
+    ],
+    "lostAck": [
+      50,
+      50
+    ],
+    "partial": [
+      50,
+      50
+    ]
+  },
+  "faults": {
+    "unavailable": {
+      "1": {
+        "status": 503
+      }
+    },
+    "lostAck": {
+      "1": {
+        "drop": true
+      }
+    },
+    "partial": {
+      "1": {
+        "reject": [
+          "evt-0002"
+        ],
+        "omit": [
+          "evt-0003"
+        ]
+      }
+    }
+  },
+  "rounds": [
+    {
+      "load": "regular",
+      "round": -2,
+      "order": [
+        "legacy",
+        "batch",
+        "sensors",
+        "receipt",
+        "single",
+        "manual"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": -1,
+      "order": [
+        "batch",
+        "manual",
+        "sensors",
+        "single",
+        "receipt",
+        "legacy"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": 0,
+      "order": [
+        "single",
+        "sensors",
+        "legacy",
+        "batch",
+        "receipt",
+        "manual"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": 1,
+      "order": [
+        "single",
+        "batch",
+        "receipt",
+        "sensors",
+        "manual",
+        "legacy"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": 2,
+      "order": [
+        "sensors",
+        "legacy",
+        "manual",
+        "single",
+        "receipt",
+        "batch"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": 3,
+      "order": [
+        "single",
+        "sensors",
+        "batch",
+        "legacy",
+        "receipt",
+        "manual"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": 4,
+      "order": [
+        "batch",
+        "sensors",
+        "single",
+        "receipt",
+        "manual",
+        "legacy"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": 5,
+      "order": [
+        "sensors",
+        "manual",
+        "legacy",
+        "batch",
+        "single",
+        "receipt"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": 6,
+      "order": [
+        "sensors",
+        "manual",
+        "batch",
+        "receipt",
+        "legacy",
+        "single"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": 7,
+      "order": [
+        "receipt",
+        "batch",
+        "legacy",
+        "sensors",
+        "single",
+        "manual"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": 8,
+      "order": [
+        "single",
+        "receipt",
+        "sensors",
+        "batch",
+        "manual",
+        "legacy"
+      ]
+    },
+    {
+      "load": "regular",
+      "round": 9,
+      "order": [
+        "batch",
+        "legacy",
+        "manual",
+        "receipt",
+        "single",
+        "sensors"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": -2,
+      "order": [
+        "batch",
+        "receipt",
+        "legacy",
+        "single",
+        "manual",
+        "sensors"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": -1,
+      "order": [
+        "legacy",
+        "sensors",
+        "single",
+        "batch",
+        "manual",
+        "receipt"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": 0,
+      "order": [
+        "batch",
+        "receipt",
+        "legacy",
+        "single",
+        "sensors",
+        "manual"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": 1,
+      "order": [
+        "legacy",
+        "sensors",
+        "receipt",
+        "manual",
+        "single",
+        "batch"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": 2,
+      "order": [
+        "sensors",
+        "manual",
+        "batch",
+        "single",
+        "legacy",
+        "receipt"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": 3,
+      "order": [
+        "batch",
+        "manual",
+        "sensors",
+        "legacy",
+        "receipt",
+        "single"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": 4,
+      "order": [
+        "manual",
+        "batch",
+        "legacy",
+        "single",
+        "sensors",
+        "receipt"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": 5,
+      "order": [
+        "sensors",
+        "single",
+        "manual",
+        "receipt",
+        "legacy",
+        "batch"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": 6,
+      "order": [
+        "single",
+        "receipt",
+        "legacy",
+        "manual",
+        "sensors",
+        "batch"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": 7,
+      "order": [
+        "sensors",
+        "single",
+        "receipt",
+        "legacy",
+        "batch",
+        "manual"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": 8,
+      "order": [
+        "receipt",
+        "sensors",
+        "batch",
+        "legacy",
+        "single",
+        "manual"
+      ]
+    },
+    {
+      "load": "burst",
+      "round": 9,
+      "order": [
+        "legacy",
+        "sensors",
+        "manual",
+        "receipt",
+        "batch",
+        "single"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": -2,
+      "order": [
+        "sensors",
+        "batch",
+        "legacy",
+        "manual",
+        "single",
+        "receipt"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": -1,
+      "order": [
+        "single",
+        "batch",
+        "sensors",
+        "manual",
+        "legacy",
+        "receipt"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": 0,
+      "order": [
+        "single",
+        "manual",
+        "batch",
+        "receipt",
+        "sensors",
+        "legacy"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": 1,
+      "order": [
+        "batch",
+        "single",
+        "sensors",
+        "manual",
+        "receipt",
+        "legacy"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": 2,
+      "order": [
+        "batch",
+        "single",
+        "sensors",
+        "legacy",
+        "manual",
+        "receipt"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": 3,
+      "order": [
+        "manual",
+        "batch",
+        "sensors",
+        "single",
+        "receipt",
+        "legacy"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": 4,
+      "order": [
+        "sensors",
+        "manual",
+        "batch",
+        "receipt",
+        "legacy",
+        "single"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": 5,
+      "order": [
+        "sensors",
+        "batch",
+        "manual",
+        "receipt",
+        "legacy",
+        "single"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": 6,
+      "order": [
+        "sensors",
+        "receipt",
+        "batch",
+        "legacy",
+        "manual",
+        "single"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": 7,
+      "order": [
+        "legacy",
+        "manual",
+        "single",
+        "batch",
+        "receipt",
+        "sensors"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": 8,
+      "order": [
+        "receipt",
+        "legacy",
+        "single",
+        "sensors",
+        "manual",
+        "batch"
+      ]
+    },
+    {
+      "load": "sparse",
+      "round": 9,
+      "order": [
+        "legacy",
+        "manual",
+        "receipt",
+        "sensors",
+        "batch",
+        "single"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": -2,
+      "order": [
+        "legacy",
+        "single",
+        "manual",
+        "batch",
+        "sensors",
+        "receipt"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": -1,
+      "order": [
+        "receipt",
+        "batch",
+        "legacy",
+        "sensors",
+        "single",
+        "manual"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": 0,
+      "order": [
+        "batch",
+        "single",
+        "sensors",
+        "manual",
+        "legacy",
+        "receipt"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": 1,
+      "order": [
+        "manual",
+        "batch",
+        "legacy",
+        "sensors",
+        "receipt",
+        "single"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": 2,
+      "order": [
+        "receipt",
+        "batch",
+        "manual",
+        "legacy",
+        "single",
+        "sensors"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": 3,
+      "order": [
+        "batch",
+        "sensors",
+        "legacy",
+        "receipt",
+        "single",
+        "manual"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": 4,
+      "order": [
+        "manual",
+        "single",
+        "batch",
+        "sensors",
+        "receipt",
+        "legacy"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": 5,
+      "order": [
+        "receipt",
+        "legacy",
+        "sensors",
+        "single",
+        "batch",
+        "manual"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": 6,
+      "order": [
+        "receipt",
+        "batch",
+        "single",
+        "sensors",
+        "manual",
+        "legacy"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": 7,
+      "order": [
+        "sensors",
+        "receipt",
+        "legacy",
+        "single",
+        "manual",
+        "batch"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": 8,
+      "order": [
+        "manual",
+        "receipt",
+        "sensors",
+        "batch",
+        "legacy",
+        "single"
+      ]
+    },
+    {
+      "load": "offline",
+      "round": 9,
+      "order": [
+        "sensors",
+        "legacy",
+        "receipt",
+        "single",
+        "manual",
+        "batch"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": -2,
+      "order": [
+        "receipt503",
+        "sensors",
+        "legacy",
+        "receipt",
+        "batch",
+        "single",
+        "manual"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": -1,
+      "order": [
+        "legacy",
+        "receipt",
+        "manual",
+        "batch",
+        "sensors",
+        "single",
+        "receipt503"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": 0,
+      "order": [
+        "manual",
+        "sensors",
+        "legacy",
+        "receipt",
+        "single",
+        "receipt503",
+        "batch"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": 1,
+      "order": [
+        "legacy",
+        "sensors",
+        "single",
+        "receipt503",
+        "batch",
+        "manual",
+        "receipt"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": 2,
+      "order": [
+        "sensors",
+        "receipt503",
+        "legacy",
+        "batch",
+        "receipt",
+        "single",
+        "manual"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": 3,
+      "order": [
+        "single",
+        "batch",
+        "manual",
+        "sensors",
+        "legacy",
+        "receipt",
+        "receipt503"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": 4,
+      "order": [
+        "legacy",
+        "single",
+        "manual",
+        "receipt503",
+        "batch",
+        "sensors",
+        "receipt"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": 5,
+      "order": [
+        "receipt503",
+        "batch",
+        "single",
+        "receipt",
+        "sensors",
+        "legacy",
+        "manual"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": 6,
+      "order": [
+        "manual",
+        "receipt",
+        "receipt503",
+        "sensors",
+        "batch",
+        "single",
+        "legacy"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": 7,
+      "order": [
+        "receipt",
+        "batch",
+        "manual",
+        "single",
+        "receipt503",
+        "legacy",
+        "sensors"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": 8,
+      "order": [
+        "sensors",
+        "receipt",
+        "receipt503",
+        "single",
+        "manual",
+        "batch",
+        "legacy"
+      ]
+    },
+    {
+      "load": "unavailable",
+      "round": 9,
+      "order": [
+        "receipt",
+        "sensors",
+        "manual",
+        "receipt503",
+        "legacy",
+        "single",
+        "batch"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": -2,
+      "order": [
+        "single",
+        "manual",
+        "sensors",
+        "receipt",
+        "batch",
+        "legacy"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": -1,
+      "order": [
+        "sensors",
+        "single",
+        "batch",
+        "manual",
+        "legacy",
+        "receipt"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": 0,
+      "order": [
+        "receipt",
+        "batch",
+        "sensors",
+        "single",
+        "legacy",
+        "manual"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": 1,
+      "order": [
+        "sensors",
+        "legacy",
+        "single",
+        "manual",
+        "batch",
+        "receipt"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": 2,
+      "order": [
+        "single",
+        "legacy",
+        "manual",
+        "receipt",
+        "sensors",
+        "batch"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": 3,
+      "order": [
+        "sensors",
+        "batch",
+        "manual",
+        "receipt",
+        "single",
+        "legacy"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": 4,
+      "order": [
+        "receipt",
+        "manual",
+        "single",
+        "legacy",
+        "sensors",
+        "batch"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": 5,
+      "order": [
+        "manual",
+        "batch",
+        "receipt",
+        "legacy",
+        "sensors",
+        "single"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": 6,
+      "order": [
+        "batch",
+        "receipt",
+        "manual",
+        "legacy",
+        "single",
+        "sensors"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": 7,
+      "order": [
+        "manual",
+        "legacy",
+        "sensors",
+        "receipt",
+        "batch",
+        "single"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": 8,
+      "order": [
+        "single",
+        "receipt",
+        "legacy",
+        "sensors",
+        "manual",
+        "batch"
+      ]
+    },
+    {
+      "load": "lostAck",
+      "round": 9,
+      "order": [
+        "batch",
+        "single",
+        "manual",
+        "sensors",
+        "legacy",
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": -2,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": -1,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": 0,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": 1,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": 2,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": 3,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": 4,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": 5,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": 6,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": 7,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": 8,
+      "order": [
+        "receipt"
+      ]
+    },
+    {
+      "load": "partial",
+      "round": 9,
+      "order": [
+        "receipt"
+      ]
+    }
+  ],
+  "results": {
+    "regular": {
+      "manual": {
+        "count": 1000,
+        "attempts": 1000,
+        "received": 1000,
+        "written": 1000,
+        "unique60": 1000,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1000,
+        "bytesPerThousand": 151000,
+        "p50Ms": 10,
+        "p95Ms": 10
+      },
+      "legacy": {
+        "count": 1000,
+        "attempts": 100,
+        "received": 1000,
+        "written": 1000,
+        "unique60": 1000,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 900,
+        "rejected": 0,
+        "perThousand": 100,
+        "bytesPerThousand": 285200,
+        "p50Ms": 210,
+        "p95Ms": 460
+      },
+      "single": {
+        "count": 1000,
+        "attempts": 1000,
+        "received": 1000,
+        "written": 1000,
+        "unique60": 1000,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1000,
+        "bytesPerThousand": 151000,
+        "p50Ms": 10,
+        "p95Ms": 10
+      },
+      "batch": {
+        "count": 1000,
+        "attempts": 100,
+        "received": 1000,
+        "written": 1000,
+        "unique60": 1000,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 100,
+        "bytesPerThousand": 153200,
+        "p50Ms": 210,
+        "p95Ms": 460
+      },
+      "receipt": {
+        "count": 1000,
+        "attempts": 100,
+        "received": 1000,
+        "written": 1000,
+        "unique60": 1000,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 100,
+        "bytesPerThousand": 175700,
+        "p50Ms": 210,
+        "p95Ms": 460
+      },
+      "sensors": [
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382149,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382121,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382062,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382119,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382082,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384223,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384211,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382049,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1379240,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384138,
+          "p50Ms": 10,
+          "p95Ms": 10
+        }
+      ]
+    },
+    "burst": {
+      "manual": {
+        "count": 1000,
+        "attempts": 1000,
+        "received": 1000,
+        "written": 1000,
+        "unique60": 1000,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1000,
+        "bytesPerThousand": 151000,
+        "p50Ms": 10,
+        "p95Ms": 10
+      },
+      "legacy": {
+        "count": 1000,
+        "attempts": 100,
+        "received": 1000,
+        "written": 1000,
+        "unique60": 1000,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 900,
+        "rejected": 0,
+        "perThousand": 100,
+        "bytesPerThousand": 285200,
+        "p50Ms": 14,
+        "p95Ms": 19
+      },
+      "single": {
+        "count": 1000,
+        "attempts": 1000,
+        "received": 1000,
+        "written": 1000,
+        "unique60": 1000,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1000,
+        "bytesPerThousand": 151000,
+        "p50Ms": 10,
+        "p95Ms": 10
+      },
+      "batch": {
+        "count": 1000,
+        "attempts": 100,
+        "received": 1000,
+        "written": 1000,
+        "unique60": 1000,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 100,
+        "bytesPerThousand": 153200,
+        "p50Ms": 14,
+        "p95Ms": 19
+      },
+      "receipt": {
+        "count": 1000,
+        "attempts": 100,
+        "received": 1000,
+        "written": 1000,
+        "unique60": 1000,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 100,
+        "bytesPerThousand": 175700,
+        "p50Ms": 14,
+        "p95Ms": 19
+      },
+      "sensors": [
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382074,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384183,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384202,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1366129,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382090,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382118,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1395194,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1378954,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384227,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 1000,
+          "attempts": 1000,
+          "received": 1000,
+          "written": 1000,
+          "unique60": 1000,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382072,
+          "p50Ms": 10,
+          "p95Ms": 10
+        }
+      ]
+    },
+    "sparse": {
+      "manual": {
+        "count": 8,
+        "attempts": 8,
+        "received": 8,
+        "written": 8,
+        "unique60": 8,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1000,
+        "bytesPerThousand": 151000,
+        "p50Ms": 10,
+        "p95Ms": 10
+      },
+      "legacy": {
+        "count": 8,
+        "attempts": 1,
+        "received": 8,
+        "written": 8,
+        "unique60": 8,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 8,
+        "rejected": 0,
+        "perThousand": 125,
+        "bytesPerThousand": 285500,
+        "p50Ms": 17010,
+        "p95Ms": 33010
+      },
+      "single": {
+        "count": 8,
+        "attempts": 8,
+        "received": 8,
+        "written": 8,
+        "unique60": 8,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1000,
+        "bytesPerThousand": 151000,
+        "p50Ms": 10,
+        "p95Ms": 10
+      },
+      "batch": {
+        "count": 8,
+        "attempts": 4,
+        "received": 8,
+        "written": 8,
+        "unique60": 8,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 500,
+        "bytesPerThousand": 158000,
+        "p50Ms": 1010,
+        "p95Ms": 5010
+      },
+      "receipt": {
+        "count": 8,
+        "attempts": 4,
+        "received": 8,
+        "written": 8,
+        "unique60": 8,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 500,
+        "bytesPerThousand": 186500,
+        "p50Ms": 1010,
+        "p95Ms": 5010
+      },
+      "sensors": [
+        {
+          "count": 8,
+          "attempts": 8,
+          "received": 8,
+          "written": 8,
+          "unique60": 8,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1398125,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 8,
+          "attempts": 8,
+          "received": 8,
+          "written": 8,
+          "unique60": 8,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382250,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 8,
+          "attempts": 8,
+          "received": 8,
+          "written": 8,
+          "unique60": 8,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1396125,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 8,
+          "attempts": 8,
+          "received": 8,
+          "written": 8,
+          "unique60": 8,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384000,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 8,
+          "attempts": 8,
+          "received": 8,
+          "written": 8,
+          "unique60": 8,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1383875,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 8,
+          "attempts": 8,
+          "received": 8,
+          "written": 8,
+          "unique60": 8,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384375,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 8,
+          "attempts": 8,
+          "received": 8,
+          "written": 8,
+          "unique60": 8,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384625,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 8,
+          "attempts": 8,
+          "received": 8,
+          "written": 8,
+          "unique60": 8,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1381625,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 8,
+          "attempts": 8,
+          "received": 8,
+          "written": 8,
+          "unique60": 8,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384625,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 8,
+          "attempts": 8,
+          "received": 8,
+          "written": 8,
+          "unique60": 8,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384500,
+          "p50Ms": 10,
+          "p95Ms": 10
+        }
+      ]
+    },
+    "offline": {
+      "manual": {
+        "count": 50,
+        "attempts": 50,
+        "received": 0,
+        "written": 0,
+        "unique60": 0,
+        "late": 0,
+        "missing300": 50,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1000,
+        "bytesPerThousand": 151000,
+        "p50Ms": null,
+        "p95Ms": null
+      },
+      "legacy": {
+        "count": 50,
+        "attempts": 6,
+        "received": 50,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 50,
+        "rejected": 0,
+        "perThousand": 120,
+        "bytesPerThousand": 663440,
+        "p50Ms": 8760,
+        "p95Ms": 9910
+      },
+      "single": {
+        "count": 50,
+        "attempts": 100,
+        "received": 50,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 2000,
+        "bytesPerThousand": 359000,
+        "p50Ms": 9010,
+        "p95Ms": 9930
+      },
+      "batch": {
+        "count": 50,
+        "attempts": 10,
+        "received": 50,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 200,
+        "bytesPerThousand": 363400,
+        "p50Ms": 8760,
+        "p95Ms": 9910
+      },
+      "receipt": {
+        "count": 50,
+        "attempts": 10,
+        "received": 50,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 200,
+        "bytesPerThousand": 408400,
+        "p50Ms": 8760,
+        "p95Ms": 9910
+      },
+      "sensors": [
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 0,
+          "written": 0,
+          "unique60": 0,
+          "late": 0,
+          "missing300": 50,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384340,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 0,
+          "written": 0,
+          "unique60": 0,
+          "late": 0,
+          "missing300": 50,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384120,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 0,
+          "written": 0,
+          "unique60": 0,
+          "late": 0,
+          "missing300": 50,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384260,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 0,
+          "written": 0,
+          "unique60": 0,
+          "late": 0,
+          "missing300": 50,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382260,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 0,
+          "written": 0,
+          "unique60": 0,
+          "late": 0,
+          "missing300": 50,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382100,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 0,
+          "written": 0,
+          "unique60": 0,
+          "late": 0,
+          "missing300": 50,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382320,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 0,
+          "written": 0,
+          "unique60": 0,
+          "late": 0,
+          "missing300": 50,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384320,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 0,
+          "written": 0,
+          "unique60": 0,
+          "late": 0,
+          "missing300": 50,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384200,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 0,
+          "written": 0,
+          "unique60": 0,
+          "late": 0,
+          "missing300": 50,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384300,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 0,
+          "written": 0,
+          "unique60": 0,
+          "late": 0,
+          "missing300": 50,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382040,
+          "p50Ms": null,
+          "p95Ms": null
+        }
+      ]
+    },
+    "unavailable": {
+      "manual": {
+        "count": 50,
+        "attempts": 50,
+        "received": 50,
+        "written": 49,
+        "unique60": 49,
+        "late": 0,
+        "missing300": 1,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1000,
+        "bytesPerThousand": 151000,
+        "p50Ms": 10,
+        "p95Ms": 10
+      },
+      "legacy": {
+        "count": 50,
+        "attempts": 6,
+        "received": 60,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 46,
+        "rejected": 0,
+        "perThousand": 120,
+        "bytesPerThousand": 361040,
+        "p50Ms": 310,
+        "p95Ms": 1870
+      },
+      "single": {
+        "count": 50,
+        "attempts": 51,
+        "received": 51,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1020,
+        "bytesPerThousand": 155160,
+        "p50Ms": 10,
+        "p95Ms": 10
+      },
+      "batch": {
+        "count": 50,
+        "attempts": 6,
+        "received": 60,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 120,
+        "bytesPerThousand": 195240,
+        "p50Ms": 310,
+        "p95Ms": 29910
+      },
+      "receipt": {
+        "count": 50,
+        "attempts": 6,
+        "received": 60,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 120,
+        "bytesPerThousand": 222240,
+        "p50Ms": 310,
+        "p95Ms": 29910
+      },
+      "sensors": [
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 49,
+          "unique60": 49,
+          "late": 0,
+          "missing300": 1,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384340,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 49,
+          "unique60": 49,
+          "late": 0,
+          "missing300": 1,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382060,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 49,
+          "unique60": 49,
+          "late": 0,
+          "missing300": 1,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384240,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 49,
+          "unique60": 49,
+          "late": 0,
+          "missing300": 1,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382140,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 49,
+          "unique60": 49,
+          "late": 0,
+          "missing300": 1,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384140,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 49,
+          "unique60": 49,
+          "late": 0,
+          "missing300": 1,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384000,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 49,
+          "unique60": 49,
+          "late": 0,
+          "missing300": 1,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1379400,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 49,
+          "unique60": 49,
+          "late": 0,
+          "missing300": 1,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384000,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 49,
+          "unique60": 49,
+          "late": 0,
+          "missing300": 1,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384100,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 49,
+          "unique60": 49,
+          "late": 0,
+          "missing300": 1,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382320,
+          "p50Ms": 10,
+          "p95Ms": 10
+        }
+      ],
+      "receipt503": {
+        "count": 50,
+        "attempts": 6,
+        "received": 60,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 120,
+        "bytesPerThousand": 222240,
+        "p50Ms": 310,
+        "p95Ms": 1370
+      }
+    },
+    "lostAck": {
+      "manual": {
+        "count": 50,
+        "attempts": 50,
+        "received": 50,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1000,
+        "bytesPerThousand": 151000,
+        "p50Ms": 10,
+        "p95Ms": 10
+      },
+      "legacy": {
+        "count": 50,
+        "attempts": 6,
+        "received": 60,
+        "written": 60,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 10,
+        "unknown": 0,
+        "changedTime": 45,
+        "rejected": 0,
+        "perThousand": 120,
+        "bytesPerThousand": 361040,
+        "p50Ms": 210,
+        "p95Ms": 460
+      },
+      "single": {
+        "count": 50,
+        "attempts": 51,
+        "received": 51,
+        "written": 51,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 1,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 1020,
+        "bytesPerThousand": 155160,
+        "p50Ms": 10,
+        "p95Ms": 10
+      },
+      "batch": {
+        "count": 50,
+        "attempts": 6,
+        "received": 60,
+        "written": 60,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 10,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 120,
+        "bytesPerThousand": 195240,
+        "p50Ms": 210,
+        "p95Ms": 460
+      },
+      "receipt": {
+        "count": 50,
+        "attempts": 6,
+        "received": 60,
+        "written": 50,
+        "unique60": 50,
+        "late": 0,
+        "missing300": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 0,
+        "perThousand": 120,
+        "bytesPerThousand": 222240,
+        "p50Ms": 210,
+        "p95Ms": 460
+      },
+      "sensors": [
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 50,
+          "unique60": 50,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384260,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 50,
+          "unique60": 50,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384040,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 50,
+          "unique60": 50,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1381980,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 50,
+          "unique60": 50,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384200,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 50,
+          "unique60": 50,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382060,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 50,
+          "unique60": 50,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384240,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 50,
+          "unique60": 50,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1384180,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 50,
+          "unique60": 50,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1381960,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 50,
+          "unique60": 50,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382080,
+          "p50Ms": 10,
+          "p95Ms": 10
+        },
+        {
+          "count": 50,
+          "attempts": 50,
+          "received": 50,
+          "written": 50,
+          "unique60": 50,
+          "late": 0,
+          "missing300": 0,
+          "duplicates": 0,
+          "unknown": 0,
+          "changedTime": 0,
+          "rejected": 0,
+          "perThousand": 1000,
+          "bytesPerThousand": 1382060,
+          "p50Ms": 10,
+          "p95Ms": 10
+        }
+      ]
+    },
+    "partial": {
+      "receipt": {
+        "count": 50,
+        "attempts": 6,
+        "received": 51,
+        "written": 49,
+        "unique60": 49,
+        "late": 0,
+        "missing300": 1,
+        "duplicates": 0,
+        "unknown": 0,
+        "changedTime": 0,
+        "rejected": 1,
+        "perThousand": 120,
+        "bytesPerThousand": 180840,
+        "p50Ms": 210,
+        "p95Ms": 460
+      }
+    }
+  }
+}

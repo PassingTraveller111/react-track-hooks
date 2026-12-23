@@ -1,0 +1,348 @@
+{
+  "scope": "loopback-only",
+  "inputs": [
+    {
+      "eventName": "trial_click",
+      "sourceId": "action-1",
+      "version": "compat-v1",
+      "pageViewId": "synthetic",
+      "route": "legacy"
+    },
+    {
+      "eventName": "trial_click",
+      "sourceId": "action-2",
+      "version": "compat-v1",
+      "pageViewId": "synthetic",
+      "route": "candidate"
+    },
+    {
+      "eventName": "trial_click",
+      "sourceId": "action-3",
+      "version": "compat-v1",
+      "pageViewId": "synthetic",
+      "route": "candidate"
+    },
+    {
+      "eventName": "trial_success",
+      "sourceId": "action-4",
+      "version": "compat-v1",
+      "pageViewId": "synthetic",
+      "route": "legacy"
+    },
+    {
+      "eventName": "trial_click",
+      "sourceId": "action-5",
+      "version": "compat-v1",
+      "pageViewId": "synthetic",
+      "route": "legacy"
+    },
+    {
+      "eventName": "card_exposure",
+      "sourceId": "action-6",
+      "version": "continuous-v2",
+      "pageViewId": "synthetic",
+      "route": "candidate"
+    }
+  ],
+  "primary": {
+    "requests": [
+      {
+        "number": 1,
+        "caseId": "live",
+        "destination": "/legacy",
+        "body": {
+          "eventName": "trial_click",
+          "sourceId": "action-1",
+          "version": "compat-v1",
+          "pageViewId": "synthetic"
+        },
+        "status": 200,
+        "drop": false,
+        "delay": 0
+      },
+      {
+        "number": 2,
+        "caseId": "live",
+        "destination": "/candidate",
+        "body": {
+          "receipt": true,
+          "tracks": [
+            {
+              "eventName": "trial_click",
+              "sourceId": "action-2",
+              "version": "compat-v1",
+              "pageViewId": "synthetic",
+              "eventId": "candidate-1"
+            }
+          ]
+        },
+        "status": 200,
+        "drop": true,
+        "delay": 0
+      },
+      {
+        "number": 3,
+        "caseId": "live",
+        "destination": "/legacy",
+        "body": {
+          "eventName": "trial_success",
+          "sourceId": "action-4",
+          "version": "compat-v1",
+          "pageViewId": "synthetic"
+        },
+        "status": 200,
+        "drop": false,
+        "delay": 0
+      },
+      {
+        "number": 4,
+        "caseId": "live",
+        "destination": "/legacy",
+        "body": {
+          "eventName": "trial_click",
+          "sourceId": "action-5",
+          "version": "compat-v1",
+          "pageViewId": "synthetic"
+        },
+        "status": 200,
+        "drop": false,
+        "delay": 0
+      },
+      {
+        "number": 5,
+        "caseId": "live",
+        "destination": "/candidate",
+        "body": {
+          "receipt": true,
+          "tracks": [
+            {
+              "eventName": "trial_click",
+              "sourceId": "action-3",
+              "version": "compat-v1",
+              "pageViewId": "synthetic",
+              "eventId": "candidate-2"
+            }
+          ]
+        },
+        "status": 200,
+        "drop": false,
+        "delay": 0
+      },
+      {
+        "number": 6,
+        "caseId": "live",
+        "destination": "/candidate",
+        "body": {
+          "receipt": true,
+          "tracks": [
+            {
+              "eventName": "trial_click",
+              "sourceId": "action-2",
+              "version": "compat-v1",
+              "pageViewId": "synthetic",
+              "eventId": "candidate-1"
+            }
+          ]
+        },
+        "status": 200,
+        "drop": false,
+        "delay": 0
+      }
+    ],
+    "received": [
+      {
+        "number": 1,
+        "caseId": "live",
+        "destination": "/legacy",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-1",
+          "version": "compat-v1",
+          "pageViewId": "synthetic"
+        }
+      },
+      {
+        "number": 2,
+        "caseId": "live",
+        "destination": "/candidate",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-2",
+          "version": "compat-v1",
+          "pageViewId": "synthetic",
+          "eventId": "candidate-1"
+        }
+      },
+      {
+        "number": 3,
+        "caseId": "live",
+        "destination": "/legacy",
+        "event": {
+          "eventName": "trial_success",
+          "sourceId": "action-4",
+          "version": "compat-v1",
+          "pageViewId": "synthetic"
+        }
+      },
+      {
+        "number": 4,
+        "caseId": "live",
+        "destination": "/legacy",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-5",
+          "version": "compat-v1",
+          "pageViewId": "synthetic"
+        }
+      },
+      {
+        "number": 5,
+        "caseId": "live",
+        "destination": "/candidate",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-3",
+          "version": "compat-v1",
+          "pageViewId": "synthetic",
+          "eventId": "candidate-2"
+        }
+      },
+      {
+        "number": 6,
+        "caseId": "live",
+        "destination": "/candidate",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-2",
+          "version": "compat-v1",
+          "pageViewId": "synthetic",
+          "eventId": "candidate-1"
+        }
+      }
+    ],
+    "written": [
+      {
+        "number": 1,
+        "caseId": "live",
+        "destination": "/legacy",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-1",
+          "version": "compat-v1",
+          "pageViewId": "synthetic"
+        }
+      },
+      {
+        "number": 2,
+        "caseId": "live",
+        "destination": "/candidate",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-2",
+          "version": "compat-v1",
+          "pageViewId": "synthetic",
+          "eventId": "candidate-1"
+        }
+      },
+      {
+        "number": 3,
+        "caseId": "live",
+        "destination": "/legacy",
+        "event": {
+          "eventName": "trial_success",
+          "sourceId": "action-4",
+          "version": "compat-v1",
+          "pageViewId": "synthetic"
+        }
+      },
+      {
+        "number": 4,
+        "caseId": "live",
+        "destination": "/legacy",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-5",
+          "version": "compat-v1",
+          "pageViewId": "synthetic"
+        }
+      },
+      {
+        "number": 5,
+        "caseId": "live",
+        "destination": "/candidate",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-3",
+          "version": "compat-v1",
+          "pageViewId": "synthetic",
+          "eventId": "candidate-2"
+        }
+      }
+    ]
+  },
+  "shadow": {
+    "requests": [
+      {
+        "number": 1,
+        "caseId": "live",
+        "destination": "/shadow",
+        "body": {
+          "receipt": true,
+          "tracks": [
+            {
+              "eventName": "trial_click",
+              "sourceId": "action-1",
+              "version": "compat-v1",
+              "pageViewId": "synthetic",
+              "eventId": "shadow-1"
+            }
+          ]
+        },
+        "status": 200,
+        "drop": false,
+        "delay": 0
+      }
+    ],
+    "received": [
+      {
+        "number": 1,
+        "caseId": "live",
+        "destination": "/shadow",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-1",
+          "version": "compat-v1",
+          "pageViewId": "synthetic",
+          "eventId": "shadow-1"
+        }
+      }
+    ],
+    "written": [
+      {
+        "number": 1,
+        "caseId": "live",
+        "destination": "/shadow",
+        "event": {
+          "eventName": "trial_click",
+          "sourceId": "action-1",
+          "version": "compat-v1",
+          "pageViewId": "synthetic",
+          "eventId": "shadow-1"
+        }
+      }
+    ]
+  },
+  "quarantine": {
+    "simulated": "misroute alarm",
+    "decision": {
+      "decision": "QUARANTINE",
+      "reasons": [
+        "misroutes"
+      ],
+      "next": null
+    },
+    "held": "action-6",
+    "newRequests": 0,
+    "disposition": "discarded synthetic memory queue after verification"
+  }
+}

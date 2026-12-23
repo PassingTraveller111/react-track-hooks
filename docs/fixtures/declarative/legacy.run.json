@@ -1,0 +1,47 @@
+{
+  "runId": "legacy-2026-12-23T10-06-51.099Z",
+  "commit": "8f75e7eb21ffc2f3a65838c510412d009092b278",
+  "dirty": false,
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "platform": "darwin",
+  "arch": "arm64",
+  "checks": {
+    "npm ci --ignore-scripts --no-audit --no-fund --prefer-offline --registry=https://registry.npmjs.org --replace-registry-host=always": 0,
+    "npm run typecheck": 0,
+    "npm test -- src/__tests__ --silent": 0,
+    "npm test -- docs/fixtures/legacy-probes.test.tsx --silent": 0,
+    "npm run build -- --forceExit": 0,
+    "npm test -- pilot --silent": 0
+  },
+  "sourceSHA256": "7d6943bac7d1b8d04a0dd95de4f06f10ce936735fd84f08e228fa4bc715faad6",
+  "pilotSHA256": "4d4cb384ea1b5ad590d9f0c5f651ae2c078f17ce42fe4e5208e2dec629c4dab6",
+  "version": "1.0.8",
+  "lockVersion": "1.0.7",
+  "lockSHA256": "8bd70dadd447bafcfbacd7c1ba9446569fa586006b6f3f9e066d63de6054127d",
+  "reactVersion": "18.2.0",
+  "vitest": "4.1.10",
+  "jsdom": "29.1.1",
+  "esm": {
+    "bytes": 39264,
+    "gzip9": 10208
+  },
+  "manual": {
+    "expected": 10,
+    "captured": 10,
+    "attempts": 10,
+    "requests": 9,
+    "received": 9,
+    "written": 9,
+    "differences": 1
+  },
+  "hooks": {
+    "expected": 10,
+    "captured": 14,
+    "attempts": 14,
+    "requests": 13,
+    "received": 14,
+    "written": 14,
+    "differences": 11
+  }
+}

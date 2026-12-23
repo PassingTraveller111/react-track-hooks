@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原生 HTML 示例 · react-track-hooks</title></head>
+<body><main>
+  <a href="../index.html">← 返回演示台</a>
+  <h1>原生 HTML 示例</h1>
+  <p>只有标记过的元素参与采集。卡片可见至少 50% 满 1 秒后记录曝光。</p>
+  <div class="example">
+    <section id="trips">
+      <article data-track-exposure="trip_exposure" data-track-key="fuji" data-track-scope="page"
+          data-track-id="fuji" data-track-position="1" data-track-duration="1000">
+        <img alt="旅行插画">
+        <div class="pad">
+          <h2>富士山 · 河口湖</h2>
+          <div class="buttons">
+            <button data-track-click="favorite_click" data-track-id="fuji" aria-pressed="false">收藏行程</button>
+            <button id="next">下一张 →</button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="pad"><h2>本地事件</h2><div id="events" aria-live="polite"></div></section>
+  </div>
+  <p>切换卡片复用同一节点，更新业务键后重新计时。返回已曝光的卡片不会重复上报。</p>
+</main><script type="module" src="./main.ts"></script></body></html>

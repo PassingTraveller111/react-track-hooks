@@ -1,0 +1,56 @@
+{
+  "browser": "Chrome/159.0.8154.113",
+  "disabledNewRequests": 0,
+  "beforeReopen": [],
+  "afterReopen": [
+    "recover"
+  ],
+  "beforeFinalReopen": [
+    "recover",
+    "jump",
+    "close"
+  ],
+  "afterFinalReopen": [
+    "recover",
+    "jump",
+    "close"
+  ],
+  "exitArrivals": [
+    1,
+    1
+  ],
+  "collectors": {
+    "initialRatio": 0.1,
+    "visibility": [
+      "hidden",
+      "visible"
+    ],
+    "exposures": [
+      [
+        "A",
+        "first",
+        1001
+      ],
+      [
+        "C",
+        "first",
+        1001
+      ],
+      [
+        "C",
+        "second",
+        1001
+      ]
+    ],
+    "stayMs": 2206,
+    "events": [
+      "trial_click",
+      "trial_click",
+      "trial_success",
+      "card_exposure",
+      "card_exposure",
+      "card_exposure",
+      "page_stay"
+    ]
+  }
+}

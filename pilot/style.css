@@ -1,0 +1,41 @@
+:root { color: #193530; background: #f4f6f4; font: 15px/1.6 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+main { max-width: 1120px; margin: auto; padding: 30px 5vw; }
+header, .controls { display: flex; align-items: center; gap: 16px; }
+header { justify-content: space-between; }
+.brand { padding-bottom: 18px; border-bottom: 1px solid #d5dfda; }
+strong, details, time { font-family: ui-monospace, monospace; }
+h1 { font-size: 32px; letter-spacing: -.04em; margin: 30px 0 0; }
+h2 { font-size: 18px; margin: 0; }
+p, small, footer { color: #586d68; }
+p { margin: 6px 0 20px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+section { padding: 24px; border: 1px solid #dbe4df; border-radius: 14px; background: white; max-height: 550px; overflow: auto; }
+button, select, input { font: inherit; color: inherit; border-radius: 7px; background: white; border: 1px solid #c8d4cf; padding: 6px 12px; }
+button, select, summary, label { cursor: pointer; }
+button:hover, select:hover { border-color: #146854; }
+.controls { margin: 20px 0; font-size: 14px; flex-wrap: wrap; }
+.viewport { height: 310px; overflow-y: auto; padding-bottom: 240px; }
+article { padding: 26px; background: #e1f2e8; border-radius: 10px; margin-bottom: 16px; }
+article h2 { font-size: 26px; margin: 4px 0 26px; }
+article button { color: white; background: #115c4a; border-color: transparent; padding: 8px 16px; }
+output { margin-left: 14px; font-size: 13px; }
+input:not([type]) { width: 155px; margin: 0 0 8px 10px; font: 13px/1.9 ui-monospace, monospace; }
+.viewport p, footer, .status, .empty { font-size: 13px; margin-top: 16px; }
+.status { color: #167058; }
+details { border-top: 1px solid #e0e7e4; padding: 13px 0; font-size: 13px; }
+time { color: #617570; margin-right: 15px; }
+pre { background: #f4f6f4; padding: 10px; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 770px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    section { padding: 16px; }
+    .brand small { font-size: 11px; }
+}
+
+fieldset { border: 1px solid #d5dfda; border-radius: 10px; margin: 0 0 18px; font-size: 13px; }
+legend { color: #586d68; }
+.switches { display: flex; gap: 6px 12px; flex-wrap: wrap; margin: 4px 0 10px; }
+input[type=checkbox] { accent-color: #115c4a; vertical-align: middle; }
+fieldset button { margin: 0 8px 4px 0; padding: 4px 9px; }
+section:has(fieldset) { max-height: none; }
+.route-note { color: #586d68; margin-top: 5px; }

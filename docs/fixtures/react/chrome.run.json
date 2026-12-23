@@ -1,0 +1,340 @@
+{
+  "baseline": "8f75e7eb21ffc2f3a65838c510412d009092b278",
+  "screen": "c062bd5df9f96dc45861b2c5f875c56ea163a142",
+  "sdk": "1.29.1",
+  "comparisons": [
+    {
+      "group": "G1",
+      "task": "initial",
+      "started": 1798016177227,
+      "mountMs": 6.599999904632568,
+      "updateMs": 0,
+      "updated": 0,
+      "reused": false,
+      "pluginBindings": 0,
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 96,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 102,
+          "buttonId": 0
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1076,
+          "cardId": "A"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1078,
+          "cardId": "B"
+        }
+      ]
+    },
+    {
+      "group": "G1",
+      "task": "position",
+      "started": 1798016178965,
+      "mountMs": 5.200000047683716,
+      "updateMs": 1,
+      "updated": 1798016179567,
+      "reused": true,
+      "pluginBindings": 0,
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 32,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 37,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "at": 38,
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1022,
+          "cardId": "A",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "group": "G1",
+      "task": "swap",
+      "started": 1798016180703,
+      "mountMs": 5.3999998569488525,
+      "updateMs": 1.5,
+      "updated": 1798016181305,
+      "reused": true,
+      "pluginBindings": 0,
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 45,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 50,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "at": 52,
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1609,
+          "cardId": "B",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "group": "G2",
+      "task": "initial",
+      "started": 1798016182993,
+      "mountMs": 5.800000190734863,
+      "updateMs": 0,
+      "updated": 0,
+      "reused": false,
+      "pluginBindings": 0,
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 44,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 49,
+          "buttonId": 0
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1030,
+          "cardId": "A"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1033,
+          "cardId": "B"
+        }
+      ]
+    },
+    {
+      "group": "G2",
+      "task": "position",
+      "started": 1798016184596,
+      "mountMs": 3.5999999046325684,
+      "updateMs": 0.8000001907348633,
+      "updated": 1798016185197,
+      "reused": true,
+      "pluginBindings": 0,
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 28,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 32,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "at": 33,
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1018,
+          "cardId": "A",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "group": "G2",
+      "task": "swap",
+      "started": 1798016186264,
+      "mountMs": 5.6000001430511475,
+      "updateMs": 1.3999998569488525,
+      "updated": 1798016186866,
+      "reused": true,
+      "pluginBindings": 0,
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 31,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 36,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "at": 38,
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1607,
+          "cardId": "B",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "group": "G3",
+      "task": "initial",
+      "started": 1798016188527,
+      "mountMs": 6.099999904632568,
+      "updateMs": 0,
+      "updated": 0,
+      "reused": false,
+      "pluginBindings": null,
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 36,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 38,
+          "buttonId": 0
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1023,
+          "cardId": "A"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1024,
+          "cardId": "B"
+        }
+      ]
+    },
+    {
+      "group": "G3",
+      "task": "position",
+      "started": 1798016190077,
+      "mountMs": 3.1000001430511475,
+      "updateMs": 0.7000000476837158,
+      "updated": 1798016190679,
+      "reused": true,
+      "pluginBindings": null,
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 17,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 18,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "at": 18,
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1012,
+          "cardId": "A",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "group": "G3",
+      "task": "swap",
+      "started": 1798016191635,
+      "mountMs": 4.099999904632568,
+      "updateMs": 1.1999998092651367,
+      "updated": 1798016192237,
+      "reused": true,
+      "pluginBindings": null,
+      "active": 0,
+      "events": [
+        {
+          "eventName": "trial_click",
+          "at": 29,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_click",
+          "at": 31,
+          "buttonId": 0
+        },
+        {
+          "eventName": "trial_success",
+          "at": 31,
+          "requestId": "req-2"
+        },
+        {
+          "eventName": "card_exposure",
+          "at": 1605,
+          "cardId": "B",
+          "position": 2
+        }
+      ]
+    }
+  ],
+  "browser": "Chrome/159.0.8154.113",
+  "foregroundMs": 1002,
+  "rollback": {
+    "trial_click": [
+      "/track",
+      "/legacy",
+      "/track",
+      "/legacy",
+      "/track"
+    ],
+    "trial_success": [
+      "/track",
+      "/track",
+      "/legacy",
+      "/legacy",
+      "/track"
+    ],
+    "card_exposure": [
+      "/track",
+      "/legacy"
+    ],
+    "page_stay": [
+      "/track",
+      "/legacy"
+    ]
+  },
+  "exposureKeys": [
+    "recommend/A",
+    "recommend/B"
+  ]
+}

@@ -103,7 +103,7 @@ describe('track hooks', () => {
                 isIntersecting: true,
                 target,
                 intersectionRatio: 0.8,
-                boundingClientRect: target.getBoundingClientRect(),
+                boundingClientRect: new DOMRect(0, 0, 100, 100),
             }]);
         });
 
@@ -318,4 +318,46 @@ describe('track hooks', () => {
             stayTime: 3000,
         });
     });
+});
+
+it('keeps the exposure clock running on parameter updates, and releases the last shared subscription', async () => {
+    vi.useFakeTimers();
+    setVisibilityState('visible');
+    resetTrackGlobalConfig();
+    setTrackGlobalConfig({ enableBatch: false });
+    function Card({ position }: { position: number }) {
+        const ref = useTrackExposure<HTMLDivElement>('exposure', { position }, {
+            exposureKey: 'same', exposureDuration: 1000,
+        });
+        return <div ref={ref} />;
+    }
+    const view = render(<Card position={1} />);
+    const io = MockIntersectionObserver.instances[0];
+    io.trigger([{ target: view.container.firstElementChild!, isIntersecting: true, intersectionRatio: 0.6 }]);
+    await vi.advanceTimersByTimeAsync(600);
+    view.rerender(<Card position={2} />);
+    await vi.advanceTimersByTimeAsync(400);
+    expect(MockIntersectionObserver.instances).toHaveLength(1);
+    expect(JSON.parse(String(vi.mocked(fetch).mock.calls[0][1]?.body))).toMatchObject({ position: 2, visibleDuration: 1000 });
+    view.unmount();
+    expect(io.disconnect).toHaveBeenCalledOnce();
+    resetTrackGlobalConfig();
+});
+
+it('does not leak retry timers across unmount or lose the hidden listener on config rerender', async () => {
+    vi.useFakeTimers();
+    resetTrackGlobalConfig();
+    setVisibilityState('visible');
+    const view = renderHook(() => useTrackInit({ enableBatch: true, batchTrackUrl: '/events' }));
+    view.rerender();
+    const { sendTrack } = await import('../track/core/sendTrack');
+    const { TrackType } = await import('../types');
+    await sendTrack({ eventName: 'queued', type: TrackType.CLICK });
+    setVisibilityState('hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(1);
+    expect(fetch).toHaveBeenCalledWith('/events', expect.anything());
+    view.unmount();
+    resetTrackGlobalConfig();
+    expect(vi.getTimerCount()).toBe(0);
 });

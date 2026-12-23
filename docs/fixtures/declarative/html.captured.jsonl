@@ -1,0 +1,10 @@
+{"caseId":"C1","event":{"eventName":"trial_click","clientX":0,"clientY":0,"id":"trial","position":"hero","type":"click","timestamp":10,"pageViewId":"visit-42"}}
+{"caseId":"C1","event":{"eventName":"trial_click","clientX":0,"clientY":0,"id":"trial","position":"hero","type":"click","timestamp":30,"pageViewId":"visit-42"}}
+{"caseId":"C1","event":{"eventName":"trial_success","requestId":"req-2","result":"ok","timestamp":40,"pageViewId":"visit-42"}}
+{"caseId":"E1-1000","event":{"eventName":"card_exposure","id":"A","position":"1","type":"exposure","exposureKey":"recommend/A","intersectionRatio":0.5,"visibleDuration":1000,"timestamp":1000,"pageViewId":"visit-42"}}
+{"caseId":"E2","event":{"eventName":"card_exposure","id":"A","position":"1","type":"exposure","exposureKey":"recommend/A","intersectionRatio":0.7,"visibleDuration":1000,"timestamp":3000,"pageViewId":"visit-42"}}
+{"caseId":"E3","event":{"eventName":"card_exposure","id":"B","position":"1","type":"exposure","exposureKey":"recommend/B","intersectionRatio":0.6,"visibleDuration":1000,"timestamp":1600,"pageViewId":"visit-42"}}
+{"caseId":"S1","event":{"eventName":"page_stay","type":"page_stay","stayTime":3000,"segment":1,"timestamp":3000,"pageViewId":"visit-42"}}
+{"caseId":"T1","event":{"eventName":"A","sourceId":"A","timestamp":0,"pageViewId":"visit-42"}}
+{"caseId":"T1","event":{"eventName":"B","sourceId":"B","timestamp":20,"pageViewId":"visit-42"}}
+{"caseId":"T2-offline","event":{"eventName":"trial_click","clientX":0,"clientY":0,"id":"trial","position":"hero","type":"click","timestamp":10,"pageViewId":"visit-42"}}

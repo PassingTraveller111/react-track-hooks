@@ -1,0 +1,17 @@
+[
+  {
+    "caseId": "C1",
+    "at": 10,
+    "action": 1
+  },
+  {
+    "caseId": "C1",
+    "at": 30,
+    "action": 2
+  },
+  {
+    "caseId": "T2-offline",
+    "at": 10,
+    "action": 1
+  }
+]
