@@ -205,3 +205,107 @@ it('R1 reads new committed parameters when a shared observer immediately replays
     ])
     stop()
 })
+
+it('applies Provider settings to the very first render, both exposure signatures and stay', async () => {
+    setTrackGlobalConfig({ trackUrl: '/wrong', enableBatch: true })
+    const config = {
+        trackUrl: '/events', enableBatch: false, exposureConfig: { exposureThreshold: 0.9 },
+        pageStayConfig: { minDuration: 5000 },
+    }
+    const tracker = createBrowserTracker(config)
+    trackers.push(tracker)
+    config.exposureConfig.exposureThreshold = 0.1
+    config.pageStayConfig.minDuration = 100
+    function Page() {
+        useTrackFirstRender('mounted')
+        const legacy = useTrackExposure<HTMLDivElement>('legacy')
+        const modern = useTrackExposure<HTMLDivElement>({ eventName: 'modern' })
+        useTrackPageStay('stay')
+        return <><div ref={legacy}/><div ref={modern}/></>
+    }
+    const tree = <StrictMode><TrackerProvider tracker={tracker}><Page /></TrackerProvider></StrictMode>
+    const view = render(tree)
+    const sample = (intersectionRatio: number) => io().trigger(Array.from(view.container.children,
+        target => ({ target, isIntersecting: true, intersectionRatio })))
+    sample(0.6)
+    await tick(3000)
+    fireEvent.mouseDown(window)
+    view.unmount()
+    expect(rows()).toMatchObject([{ url: '/events', body: { eventName: 'mounted' } }])
+
+    const next = render(tree)
+    io().trigger(Array.from(next.container.children,
+        target => ({ target, isIntersecting: true, intersectionRatio: 0.95 })))
+    await tick(5100)
+    fireEvent.mouseDown(window)
+    next.unmount()
+    expect(rows().slice(1)).toMatchObject([
+        { url: '/events', body: { eventName: 'mounted' } },
+        { url: '/events', body: { eventName: 'legacy' } },
+        { url: '/events', body: { eventName: 'modern' } },
+        { url: '/events', body: { eventName: 'stay', stayTime: 5100 } },
+    ])
+})
+
+it('explicit Hook options override instance defaults without changing sibling subscriptions', async () => {
+    const tracker = createBrowserTracker({
+        trackUrl: '/events', exposureConfig: { exposureOnce: false, exposureThreshold: 0.9 },
+        pageStayConfig: { minDuration: 5000 },
+    })
+    trackers.push(tracker)
+    function Page() {
+        const repeated = useTrackExposure<HTMLDivElement>('repeated')
+        const once = useTrackExposure<HTMLDivElement>({ eventName: 'once', threshold: 0.5, scope: 'element' })
+        useTrackPageStay('short', {}, { pageStayConfig: { minDuration: 1000 } })
+        return <><div ref={repeated}/><div ref={once}/></>
+    }
+    const view = render(<TrackerProvider tracker={tracker}><Page /></TrackerProvider>)
+    const [repeated, once] = Array.from(view.container.children)
+    for (const observer of IO.instances) {
+        observer.trigger([{ target: repeated, isIntersecting: true, intersectionRatio: 0.95 }])
+        observer.trigger([{ target: repeated, isIntersecting: true, intersectionRatio: 1 }])
+        show(once, observer)
+        show(once, observer)
+    }
+    await tick(2000)
+    fireEvent.mouseDown(window)
+    view.unmount()
+    expect(rows().map(r => r.body.eventName)).toEqual(['repeated', 'repeated', 'once', 'short'])
+})
+
+it.each(['provider', 'legacy'])('settles stays with the previous binding on reuse (%s)', async mode => {
+    const tracker = make()
+    function Stay({ id, url, name, position }: { id: string, url: string, name: string, position: number }) {
+        useTrackPageStay(name, { id, position }, { trackUrl: url, enableBatch: false, stayKey: id })
+        return null
+    }
+    function tree(id: string, url: string, name: string, position = 1) {
+        const stay = <Stay id={id} url={url} name={name} position={position} />
+        return mode === 'provider' ? <TrackerProvider tracker={tracker}>{stay}</TrackerProvider> : stay
+    }
+    const view = render(tree('A', '/A', 'stay_A'))
+    await tick(1500)
+    view.rerender(tree('A', '/A', 'stay_A', 2))
+    await tick(1500)
+    fireEvent.mouseDown(window)
+    view.rerender(tree('B', '/B', 'stay_B'))
+    await tick(3100)
+    fireEvent.mouseDown(window)
+    view.rerender(tree('C', '/B', 'stay_B'))
+    await tick(3200)
+    fireEvent.mouseDown(window)
+    view.rerender(tree('C', '/other', 'stay_B'))
+    await tick(3300)
+    fireEvent.mouseDown(window)
+    view.rerender(tree('C', '/other', 'final'))
+    await tick(3400)
+    fireEvent.mouseDown(window)
+    view.unmount()
+    expect(rows()).toMatchObject([
+        { url: '/A', body: { eventName: 'stay_A', id: 'A', position: 2, stayTime: 3000 } },
+        { url: '/B', body: { eventName: 'stay_B', id: 'B', stayTime: 3100 } },
+        { url: '/B', body: { eventName: 'stay_B', id: 'C', stayTime: 3200 } },
+        { url: '/other', body: { eventName: 'stay_B', id: 'C', stayTime: 3300 } },
+        { url: '/other', body: { eventName: 'final', id: 'C', stayTime: 3400 } },
+    ])
+})

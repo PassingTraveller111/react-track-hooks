@@ -12,7 +12,7 @@
 
 ## 接入边界
 
-- [最小接入示例](../README.md#cms-和原生-html工作区版本)使用独立子路径 `react-track-hooks/browser/declarative`。默认不启用。只启用点击时，在指定根节点委托一次，取最近的标记。阻止冒泡的组件应在组件内部采集。
+- [最小接入示例](../README.md#cms-和原生-html)使用独立子路径 `react-track-hooks/browser/declarative`。默认不启用。只启用点击时，在指定根节点委托一次，取最近的标记。阻止冒泡的组件应在组件内部采集。
 - [属性解析器](../src/browser/declarative/attributes.ts)只接收[约定的八个属性](architecture.md#标记约定)。建议给 CMS 指定 `allowedEvents`。事件名、范围、阈值、时长或业务键非法时只跳过对应采集，`onWarning` 可接收原因。标记无法配置目标地址、总开关或任意参数。
 - 曝光默认比例 0.5、连续 0 ms、范围 `element`。按页或会话去重需显式设置非空 `data-track-key`。虚拟列表切换对象时同步更换业务键与 ID。单独修改 ID 或位置只更新上报值，保留已累计时长。
 - [根范围管理](../src/browser/declarative/index.ts)在注册时拒绝同一实例下相同或互相包含的根。一个业务动作只由一个入口负责。例如 React 负责点击、HTML 负责曝光时，去掉对应的点击标记。

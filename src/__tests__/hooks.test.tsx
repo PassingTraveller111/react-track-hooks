@@ -1,12 +1,12 @@
 import { act, render, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { getTrackGlobalConfig, resetTrackGlobalConfig, setTrackGlobalConfig } from '../track/config';
-import { DestroyBatchTracker } from '../track/core/sendBatchTrack';
+import { resetTrackGlobalConfig, setTrackGlobalConfig } from '../track/config';
+import { DestroyBatchTracker, InitBatchTracker } from '../track/core/sendBatchTrack';
 import { useTrackClick } from '../track/hooks/useTrackClick';
 import { useTrackCustom } from '../track/hooks/useTrackCustom';
 import { useTrackExposure } from '../track/hooks/useTrackExposure';
 import { useTrackFirstRender } from '../track/hooks/useTrackFirstRender';
-import { useTrackInit } from '../track/hooks/useTrackInit';
+import { useTrackRetryListener } from '../track/listeners/useTrackRetryListener';
 import { useTrackPageStay } from '../track/hooks/useTrackPageStay';
 import { MockIntersectionObserver } from './setup';
 
@@ -71,17 +71,6 @@ describe('track hooks', () => {
             component: 'Card',
             trackType: 'component_first_render',
         });
-    });
-
-    it('useTrackInit sets global config even when batch is disabled', () => {
-        renderHook(() => useTrackInit({
-            trackUrl: '/init-track',
-            enable: true,
-            enableBatch: false,
-        }));
-
-        expect(getTrackGlobalConfig().trackUrl).toBe('/init-track');
-        expect(getTrackGlobalConfig().enableBatch).toBe(false);
     });
 
     it('useTrackExposure sends when observed element intersects', async () => {
@@ -344,11 +333,13 @@ it('keeps the exposure clock running on parameter updates, and releases the last
     resetTrackGlobalConfig();
 });
 
-it('does not leak retry timers across unmount or lose the hidden listener on config rerender', async () => {
+it('cleans up manual retry and batch listeners after rerender', async () => {
     vi.useFakeTimers();
     resetTrackGlobalConfig();
     setVisibilityState('visible');
-    const view = renderHook(() => useTrackInit({ enableBatch: true, batchTrackUrl: '/events' }));
+    setTrackGlobalConfig({ enableBatch: true, batchTrackUrl: '/events' });
+    InitBatchTracker();
+    const view = renderHook(useTrackRetryListener);
     view.rerender();
     const { sendTrack } = await import('../track/core/sendTrack');
     const { TrackType } = await import('../types');
@@ -358,6 +349,7 @@ it('does not leak retry timers across unmount or lose the hidden listener on con
     await vi.advanceTimersByTimeAsync(1);
     expect(fetch).toHaveBeenCalledWith('/events', expect.anything());
     view.unmount();
+    DestroyBatchTracker();
     resetTrackGlobalConfig();
     expect(vi.getTimerCount()).toBe(0);
 });

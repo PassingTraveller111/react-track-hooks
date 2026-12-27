@@ -1,6 +1,6 @@
 # react-track-hooks 分层架构设计
 
-> **尚未发布。** 本文以 1.0.8 为迁移起点。工作区已实现独立 [Core](../src/core/index.ts)、[Browser](../src/browser/index.ts) 和旧接口适配器。使用方式见 [README](../README.md#快速开始)，实测范围见[前两期验收](acceptance.md)、[React 迁移](react-migration.md)及[声明式模块验收](declarative.md)。
+> 本文以 1.0.8 为迁移起点。2.x 提供独立 [Core](../src/core/index.ts)、[Browser](../src/browser/index.ts) 和旧接口适配器。使用方式见 [README](../README.md#快速开始)，实测范围见[前两期验收](acceptance.md)、[React 迁移](react-migration.md)及[声明式模块验收](declarative.md)。
 
 **接入层管理订阅，采集器判断事件是否成立，SDK 负责已接收事件的投递。** 假设卡片需要连续可见 1 秒才算曝光。显示了 600 毫秒就被移除，采集器应取消计时。如果曝光已经成立，即使用户立即跳到详情页，上报任务也应继续，且保留原页面信息。
 
@@ -215,7 +215,7 @@ const dispose = mountLanding(tracker)
 | `react-track-hooks/core` | `createTracker(config, dependencies)` 创建纯 TypeScript 实例。调用方提供传输、存储、时钟、ID 生成和上下文读取实现 |
 | `react-track-hooks/browser` | `createBrowserTracker(config)` 组装浏览器依赖，内部调用 `createTracker`，增加点击、曝光、停留和页面生命周期管理 |
 | `react-track-hooks/browser/declarative` | 用 `enableDeclarativeTracking(tracker, options)` 启用指定范围内的 HTML 采集，返回取消函数 |
-| `react-track-hooks` | 保留现有导出，已增加 `TrackerProvider` 和 `useTracker()`。后者获取当前 Provider 中的实例，无须为每个业务结果单独定义 Hook |
+| `react-track-hooks` | 用 `TrackerProvider` 传递实例，`useTracker()` 获取当前 Provider 中的实例，无须为每个业务结果单独定义 Hook |
 
 下面列出点击和曝光流程涉及的最小接口。`track` 同步返回是否接收，`flush` 尝试处理当前待发事件，两者均不代表数据已经入库。
 
@@ -323,7 +323,7 @@ src/                         工作区主要目录
 | --- | --- | --- |
 | 1. 抽出 Core | 从 [单发](../src/track/core/sendTrack.ts)、[批量](../src/track/core/sendBatchTrack.ts)和[重试](../src/track/core/retryTrack.ts)中移出模块级状态，旧 API 委托给默认实例 | 无 DOM 环境可测。关停后不补报，A/B 接口不混发，跳转不改变归属，重试 A 时新增的失败 B 不丢失 |
 | 2. 抽出 Browser | 将 [曝光](../src/track/hooks/useTrackExposure.ts)、[停留](../src/track/hooks/useTrackPageStay.ts)和[重试监听](../src/track/listeners/useTrackRetryListener.ts)的浏览器逻辑移出 React | 模拟时钟验证上面的曝光时间线，并用真实浏览器检查滚动、切后台、虚拟列表复用。隐藏后立即卸载只结算一次 |
-| 3. 精简 React 适配层 | 对接稳定实例和订阅接口，保留旧签名。旧版[初始化 Hook](../src/track/hooks/useTrackInit.ts) 的配置更新与订阅清理分开 | 测试 StrictMode、节点替换、同值配置重渲染、卸载重挂和多实例。旧接入示例仍能通过类型检查 |
+| 3. 精简 React 适配层 | 通过 [TrackerProvider](../src/react/context.ts) 传入已配置的实例，保留旧业务 Hook 签名 | 测试首屏配置、StrictMode、节点替换、停留归属、卸载重挂和多实例 |
 | 4. 接入声明式模块 | 在共享采集器上增加属性解析、点击委托和曝光订阅，独立导出，默认关闭 | 未启用时无扫描。仅点击时无 DOM 观察器。验证嵌套点击、动态增删、复用节点、非法属性、重复启用和释放后重新挂载。相同曝光时间线下，Hooks 与声明式入口的计数一致 |
 | 5. 灰度切换 | 先对比投递，再逐类迁移采集。双写时由分流前的同一事件生成 ID，业务统计只计一次 | 按事件 ID 比对缺失、重复和字段差异，同时跟踪每千事件请求数及触发至接收的 P95 延迟。保留切回旧路径的开关 |
 

@@ -60,6 +60,7 @@ export type TrackGlobalConfigInput = Omit<Partial<TrackGlobalConfig>, 'retryConf
 
 // TrackConfig 继承并扩展全局配置，支持单个 Hook 覆盖
 export type TrackConfig = TrackGlobalConfigInput & {
+    stayKey?: string; // 同一组件切换停留对象时，先结算旧片段再开始计时
     exposureDuration?: number; // 连续前台可见毫秒数，默认 0
     exposureKey?: string; // 同一节点切换业务对象时重置计时和首次曝光标记
     exposureOnce?: boolean; // 曝光埋点仅生效一次

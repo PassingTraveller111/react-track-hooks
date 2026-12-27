@@ -16,7 +16,6 @@ export { useTrackExposure } from './track/hooks/useTrackExposure';
 export { useTrackPageStay } from './track/hooks/useTrackPageStay';
 export { useTrackRetryListener } from './track/listeners/useTrackRetryListener';
 export { useTrackFirstRender } from './track/hooks/useTrackFirstRender';
-export { useTrackInit } from './track/hooks/useTrackInit';
 
 export { TrackerProvider, useTracker, type TrackerProviderProps } from './react/context'
-export type { ExposureOptions, BrowserTracker, StayOptions } from './browser'
+export type { ExposureOptions, BrowserTracker, BrowserTrackerConfig, StayOptions } from './browser'

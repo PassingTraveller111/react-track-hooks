@@ -159,7 +159,11 @@ for (const load of Object.keys(loads)) {
         report.results[load][mode] = unique.length === 1 ? samples[0] : samples
         const { unique60, attempts, p95Ms, duplicates } = samples[0]
         if (mode === 'receipt503') assert.ok(samples.every(s => s.p95Ms <= byMode.legacy[0].p95Ms * 1.1))
-        if (load === 'lostAck' && mode === 'batch') assert.ok(samples.every(s => s.duplicates === 10))
+        if (load === 'lostAck' && (mode === 'batch' || mode === 'single')) {
+            const retries = mode === 'batch' ? settings.batchConfig.batchSize : 1
+            assert.ok(samples.every(s => s.received === events.length + retries &&
+                s.unique60 === events.length && s.written === events.length && s.duplicates === 0))
+        }
         console.log(load, mode, { unique60, attempts, p95Ms, duplicates })
     }
     writeFileSync(dir + '/run.json', JSON.stringify(report, null, 2) + '\n')

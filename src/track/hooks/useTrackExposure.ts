@@ -16,15 +16,14 @@ export function useTrackExposure<T extends HTMLElement = HTMLElement>(
     const tracker = useOptionalTracker()
     const page = tracker?.pageViewId
     const legacy = typeof input === 'string'
-    const defaults = legacy && !tracker ? getTrackGlobalConfig().exposureConfig : undefined
+    const defaults = legacy ? (tracker ? tracker.exposure.defaults : getTrackGlobalConfig().exposureConfig) : undefined
     const once = config.exposureOnce ?? defaults?.exposureOnce ?? true
     const options: ExposureOptions = legacy ? {
         eventName: input, params: customParams, scope: once ? 'element' : 'none',
         threshold: config.exposureThreshold ?? defaults?.exposureThreshold,
         duration: config.exposureDuration, exposureKey: config.exposureKey,
     } : input
-    const { eventName, exposureKey, threshold = 0.5, duration = 0, root = null,
-        rootMargin = '0px', scope = 'element' } = options
+    const { eventName, exposureKey, threshold, duration = 0, root = null, rootMargin = '0px', scope } = options
     const latest = useCommitted({ options, config })
     const target = useRef<T | null>(null)
     const reported = useRef<{ key?: string }>()

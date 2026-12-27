@@ -323,7 +323,7 @@ it('T4 pauses collection and retries across visibility and online events, then c
 it('restores due failures only from the selected namespace and keeps the original page after reopening', async () => {
     const first = setup({ namespace: 'stable' })
     vi.mocked(fetch).mockRejectedValueOnce(new Error('offline'))
-    first.track('saved')
+    const result = first.track('saved')
     await first.flush()
     await first.destroy()
     await advance(1000)
@@ -332,5 +332,7 @@ it('restores due failures only from the selected namespace and keeps the origina
     const next = setup({ namespace: 'stable', pageViewId: 'reopen', trackUrl: '/changed' })
     await next.flush()
     expect(rows()).toMatchObject([{ pageViewId: 'first' }, { pageViewId: 'first', retryCount: 1 }])
+    expect(result).toEqual({ accepted: true, eventId: rows()[0].eventId })
+    expect(rows()[1].eventId).toBe(rows()[0].eventId)
     expect(vi.mocked(fetch).mock.calls[1][0]).toBe('/track')
 })

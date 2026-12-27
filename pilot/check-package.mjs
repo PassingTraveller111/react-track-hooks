@@ -75,7 +75,6 @@ try {
             function Page() {
                 const ref = api.useTrackExposure('legacy')
                 api.useTrackPageStay('stay')
-                api.useTrackInit({ trackUrl: '/test' })
                 return React.createElement('div', { ref }, 'ready')
             }
             assert.equal(renderToString(React.createElement(Page)), '<div>ready</div>')

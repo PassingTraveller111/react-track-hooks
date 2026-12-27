@@ -18,7 +18,8 @@ function snapshot(value: Properties): Properties {
 function encode(event: TrackEvent, retry?: FailedEvent) {
     return JSON.stringify({
         ...(retry && { id: event.eventId }),
-        ...event.properties, ...event.context, eventName: event.eventName, timestamp: event.occurredAt,
+        ...event.properties, ...event.context,
+        eventName: event.eventName, eventId: event.eventId, timestamp: event.occurredAt,
         ...(retry && { retryCount: retry.retryCount + 1, retryTime: retry.retryTime }),
     })
 }

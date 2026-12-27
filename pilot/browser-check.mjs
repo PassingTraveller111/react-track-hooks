@@ -64,6 +64,9 @@ try {
     })
     assert.deepEqual(names(), ['recover'])
     assert.equal(receiver.written[0].event.url, origin + '/start')
+    const originalId = receiver.requests[0].body.eventId
+    assert.ok(originalId)
+    assert.equal(receiver.written[0].event.eventId, originalId)
     report.afterReopen = names()
     await second.goto(origin + '/new-route')
     await second.close()

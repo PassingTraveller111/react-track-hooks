@@ -32,7 +32,8 @@ it('T1: isolates destinations and instances, freezing context, properties and ti
     expect(requests[0].events[0].eventId).not.toBe('business')
     expect(requests[0].sentAt).toBe(500)
     expect(JSON.parse(requests[0].body).tracks[0]).toEqual({
-        eventName: 'A', id: 'business', nested: { value: 1 }, url: '/original', timestamp: 10,
+        eventName: 'A', eventId: requests[0].events[0].eventId,
+        id: 'business', nested: { value: 1 }, url: '/original', timestamp: 10,
     })
     await second.flush()
     expect(requests[2].events.map(e => e.eventName)).toEqual(['D'])
@@ -60,10 +61,10 @@ it('keeps the last-event debounce and the optional first-event deadline independ
 it('uses UTF-8 bytes for the whole batch envelope and rejects an oversized item', async () => {
     const clock = { now: () => 1, setTimeout, clearTimeout }
     const requests: DeliveryRequest[] = []
-    const body = JSON.stringify({ tracks: [{ label: '中文', eventName: 'A', timestamp: 1 }] })
+    const body = JSON.stringify({ tracks: [{ label: '中文', eventName: 'A', eventId: 'id-A', timestamp: 1 }] })
     const maxBytes = Buffer.byteLength(body)
     const tracker = createTracker({ trackUrl: '/s', batchTrackUrl: '/b', batchConfig: { maxBytes } },
-        { clock, transport: async r => { requests.push(r) } })
+        { clock, createId: name => 'id-' + name, transport: async r => { requests.push(r) } })
     for (const name of ['A', 'B']) expect(tracker.track(name, { label: '中文' }).accepted).toBe(true)
     expect(tracker.track('C', { label: '中文！' })).toEqual({ accepted: false, reason: 'invalid' })
     await tracker.flush()
@@ -147,6 +148,7 @@ it('T4: suspends pending work, resumes without rerouting and makes destruction f
 it('T4: checks the switch before each byte-limited chunk, retaining unsent items', async () => {
     const names: string[] = []
     const tracker = createTracker({ trackUrl: '/s', batchTrackUrl: '/b', batchConfig: { maxBytes: 80 } }, {
+        createId: name => name,
         transport: async ({ events }) => {
             names.push(...events.map(e => e.eventName))
             tracker.setEnabled(false)

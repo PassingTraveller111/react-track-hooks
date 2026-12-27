@@ -18,7 +18,8 @@ it('T1: preserves the original flat single and batch wire formats when options o
     vi.useFakeTimers()
     vi.setSystemTime(10)
     setTrackGlobalConfig({ enableBatch: false })
-    const context = { timestamp: 10, url: location.href, referrer: document.referrer, userAgent: navigator.userAgent }
+    const context = { eventId: expect.any(String), timestamp: 10, url: location.href,
+        referrer: document.referrer, userAgent: navigator.userAgent }
     await sendTrack(track('A'), { enableBatch: true, batchTrackUrl: '/a' })
     await sendTrack(track('S'), { trackUrl: '/s' })
     history.pushState({}, '', '/elsewhere')
@@ -52,6 +53,8 @@ it('T2: restores original destinations and protocols after reload, keeping busin
         expect(event).toEqual({ ...(original.tracks?.[0] ?? original), retryTime: expect.any(Number), retryCount: 1 })
         expect(event.url).toBe(url)
         expect(event.id).toBe('same-business-id')
+        expect(event.eventId).toBeTruthy()
+        expect(event.eventId).not.toBe(event.id)
         expect(!!body.tracks).toBe(destination !== '/c')
     }
     expect(getFailedTracks()).toEqual([])

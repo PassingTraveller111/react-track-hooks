@@ -1,13 +1,12 @@
 // Compiled against the unpacked npm package, not source aliases.
 import {
     TrackerProvider, useTracker, useTrack, useTrackExposure, useTrackPageStay, useTrackClick, useTrackCustom,
-    useTrackFirstRender, useTrackInit, useTrackRetryListener, setTrackGlobalConfig, getTrackGlobalConfig,
+    useTrackFirstRender, useTrackRetryListener, setTrackGlobalConfig, getTrackGlobalConfig,
     InitBatchTracker, DestroyBatchTracker, saveFailedTracks, getFailedTracks, retryFailedTracks, TrackType,
 } from 'react-track-hooks'
 import { createBrowserTracker } from 'react-track-hooks/browser'
 
 export function ExistingPage() {
-    useTrackInit({ trackUrl: '/track', batchConfig: { batchSize: 4 } })
     useTrackRetryListener()
     const ref = useTrackExposure<HTMLDivElement>('card', { id: 42 }, { exposureThreshold: 0.5, exposureOnce: true })
     const current: HTMLDivElement | null = ref.current
@@ -15,7 +14,7 @@ export function ExistingPage() {
     const success = useTrackCustom('success')
     const { triggerTrack } = useTrack({ eventName: 'custom', type: TrackType.CUSTOM })
     useTrackFirstRender('impression')
-    useTrackPageStay('stay', {}, { pageStayConfig: { timeout: 1000 } })
+    useTrackPageStay('stay', {}, { stayKey: 'trip', pageStayConfig: { timeout: 1000 } })
     return <div ref={ref} onClick={e => { click(e); success(); triggerTrack({ current: !!current }) }} />
 }
 
@@ -37,7 +36,13 @@ function Card() {
     return <button ref={ref} onClick={() => tracker.track('save')} />
 }
 
-export function ClientEntry() {
-    const tracker = createBrowserTracker({ trackUrl: '/track' })
+export function clientTracker() {
+    return createBrowserTracker({
+        trackUrl: '/track', batchConfig: { batchSize: 4 },
+        exposureConfig: { exposureThreshold: 0.9 }, pageStayConfig: { minDuration: 5000 },
+    })
+}
+
+export function ClientEntry({ tracker }: { tracker: ReturnType<typeof clientTracker> }) {
     return <TrackerProvider tracker={tracker}><Card /></TrackerProvider>
 }

@@ -6,12 +6,12 @@
 
 [TrackerProvider 与 useTracker](react/context.ts) 通过 Context 传递外部浏览器实例。对象式曝光和 Provider 内的旧 Hook 共用该实例的采集器。参数在提交后更新，避免挂起的渲染污染当前曝光。参见 [R1 回归](__tests__/react.test.tsx) 和[发布包类型样例](../pilot/consumer.tsx)。
 
-## 从一条默认实例曝光看调用链
+## 从一条 Provider 内的曝光看调用链
 
-1. [useTrackInit](track/hooks/useTrackInit.ts) 写入[全局配置](track/config.ts)，按配置启动批量调度，并注册[失败重试监听](track/listeners/useTrackRetryListener.ts)。
-2. [useTrackExposure](track/hooks/useTrackExposure.ts) 返回 DOM ref，通过[兼容适配器](compat/collectors.ts)订阅[曝光采集器](browser/collectors/exposure.ts)。满足比例和前台连续时长后读取最新参数，调用 `submitTrack`，本地接收成功后才登记去重。
-3. [sendTrack](track/core/sendTrack.ts) 合并单发或批量目标，将事件交给[默认实例](compat/defaultDelivery.ts)。[Core](core/delivery.ts) 在接收时保存参数、目标和页面，按实例与目标隔离批量队列。
-4. 默认适配器使用 `fetch`，失败后通过[失败记录接口](core/failures.ts)写入 `localStorage`。[retryTrack](track/core/retryTrack.ts) 将手动补报交给同一实例。
+1. 浏览器入口用 [createBrowserTracker](browser/index.ts) 创建实例并传给 [TrackerProvider](react/context.ts)。首次绑定即使用实例的曝光和停留默认值。
+2. [useTrackExposure](track/hooks/useTrackExposure.ts) 返回 DOM ref，通过实例订阅[曝光采集器](browser/collectors/exposure.ts)。满足比例和前台连续时长后读取最新参数，本地接收成功后才登记去重。
+3. [Core](core/delivery.ts) 在接收时保存事件 ID、参数、目标和页面，按实例与目标隔离批量队列。首发与补报都在每条事件中携带相同的 `eventId`。
+4. 默认传输使用 `fetch`。失败后通过[失败记录接口](core/failures.ts)保存到内存，指定 `namespace` 后可跨刷新补报。接收端按目标和事件 ID 去重。
 
 ## 按改动目标找文件
 

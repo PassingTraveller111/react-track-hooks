@@ -47,7 +47,7 @@ export interface DeliveryRequest {
     protocol: TrackEvent['protocol']
     sentAt: number
     events: readonly TrackEvent[]
-    /** 1.0.8 单条 JSON 或 { tracks: [...] }。旧协议只能整批确认。 */
+    /** 单条 JSON 或 { tracks: [...] }。每条事件的 eventId 在首发和补报时保持一致。 */
     body: string
 }
 

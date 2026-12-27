@@ -13,6 +13,8 @@ export function createBrowserTracker(config: BrowserTrackerConfig,
     deps: Partial<TrackerDependencies> = {}): BrowserTracker {
     if (!isClient()) throw new Error('createBrowserTracker requires a browser')
     const namespace = config.namespace?.trim()
+    const exposureDefaults = Object.freeze({ ...config.exposureConfig })
+    const stayDefaults = { ...config.pageStayConfig }
     let pageViewId = config.pageViewId ?? getEventId('page')
     let url = location.href
     let destroyed = false
@@ -51,9 +53,12 @@ export function createBrowserTracker(config: BrowserTrackerConfig,
             },
         },
         exposure: {
+            defaults: exposureDefaults,
             observe(element, options, legacy) {
                 if (destroyed) return () => {}
-                return collectors.exposure.observe(element, options, ({ intersectionRatio, visibleDuration, boundingClientRect }) => {
+                const rules = { ...options, threshold: options.threshold ?? exposureDefaults.exposureThreshold }
+                if (rules.scope === undefined && exposureDefaults.exposureOnce === false) rules.scope = 'none'
+                return collectors.exposure.observe(element, rules, ({ intersectionRatio, visibleDuration, boundingClientRect }) => {
                     const result = core.track(options.eventName, {
                         ...read(options.params), type: 'exposure', exposureKey: options.exposureKey,
                         intersectionRatio, visibleDuration,
@@ -67,7 +72,13 @@ export function createBrowserTracker(config: BrowserTrackerConfig,
         stay: {
             observe(options) {
                 if (destroyed) return () => {}
-                return collectors.stay.observe(options, (stayTime, segment) => {
+                const rules = {
+                    eventName: options.eventName,
+                    timeout: options.timeout ?? stayDefaults.timeout,
+                    minDuration: options.minDuration ?? stayDefaults.minDuration,
+                    maxDuration: options.maxDuration ?? stayDefaults.maxDuration,
+                }
+                return collectors.stay.observe(rules, (stayTime, segment) => {
                     core.track(options.eventName, { ...read(options.params), type: 'page_stay', stayTime, segment }, options.delivery)
                 })
             },

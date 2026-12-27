@@ -26,12 +26,7 @@ export function client(mode, batchConfig, diagnostic) {
         createId: () => 'evt-' + String(++seq).padStart(4, '0'),
         onDiagnostic: diagnostic,
         async transport(request) {
-            let body = request.body
-            if (receipt) {
-                const tracks = JSON.parse(body).tracks.map((event, index) =>
-                    ({ ...event, eventId: request.events[index].eventId }))
-                body = JSON.stringify({ receipt: true, tracks })
-            }
+            const body = receipt ? JSON.stringify({ receipt: true, ...JSON.parse(request.body) }) : request.body
             const response = await post(body)
             if (!response.ok) {
                 // Isolated alternative for a known temporary 503. Keep Core's backoff, cap and original queue.
